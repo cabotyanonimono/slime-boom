@@ -75,6 +75,8 @@ public:
 
     //セル(x, y)の基準面のワールド高さ(Transformからの相対)。範囲外は0
     float GetHeight(uint32_t x, uint32_t y) const;
+    //ワールド座標(x, z)の地表のワールド高さ。坂は補間する。範囲外はTransformの高さ
+    float SampleWorldHeight(float world_x, float world_z) const;
     uint32_t GetGridSize() const;
     float GetCellSize() const;
     float GetLevelHeight() const;
