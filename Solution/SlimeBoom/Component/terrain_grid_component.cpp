@@ -379,6 +379,30 @@ float TerrainGridComponent::GetHeight(const uint32_t x, const uint32_t y) const
     return m_grid_[y][x].height * m_level_height_;
 }
 
+float TerrainGridComponent::SampleWorldHeight(const float world_x, const float world_z) const
+{
+    const Vector3 origin = GameObject()->Transform()->Position();
+    const int size = static_cast<int>(m_grid_size_);
+    if (m_grid_.empty() || m_cell_size_ <= 0.0f)
+        return origin.y;
+
+    const float half = static_cast<float>(size) * m_cell_size_ * 0.5f;
+    const float gx = (world_x - origin.x + half) / m_cell_size_;
+    const float gz = (world_z - origin.z + half) / m_cell_size_;
+    const int x = static_cast<int>(std::floor(gx));
+    const int z = static_cast<int>(std::floor(gz));
+    if (x < 0 || z < 0 || x >= size || z >= size)
+        return origin.y;
+
+    //セル内の位置で4隅(x0z0, x1z0, x0z1, x1z1)を双線形補間する
+    const auto c = GetCornerLevels(x, z);
+    const float fx = gx - static_cast<float>(x);
+    const float fz = gz - static_cast<float>(z);
+    const float z0 = c[0] + (c[1] - c[0]) * fx;
+    const float z1 = c[2] + (c[3] - c[2]) * fx;
+    return origin.y + (z0 + (z1 - z0) * fz) * m_level_height_;
+}
+
 uint32_t TerrainGridComponent::GetGridSize() const
 {
     return m_grid_size_;
