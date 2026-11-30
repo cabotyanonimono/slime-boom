@@ -11,6 +11,7 @@ class ExpSimulationComponent : public engine::Component
     static constexpr size_t kMaxExpBufferSize = 1024;
 
     engine::AssetPtr<ComputeResult> m_compute_result_;
+    engine::AssetPtr<engine::ComputeShaderComponent> m_exp_update_;
     CRS::Buffer m_exp_buffer_;
     CRS::Buffer m_exp_count_buffer_;
     float m_acquisition_range_ = 10.0f;
@@ -55,8 +56,15 @@ public:
                 CEREAL_NVP(m_compute_result_)
             );
         }
+
+        if (version >= 4)
+        {
+            ar(
+                CEREAL_NVP(m_exp_update_)
+            );
+        }
     }
 };
 }
 
-CEREAL_CLASS_VERSION(SlimeBoom::ExpSimulationComponent, 3)
+CEREAL_CLASS_VERSION(SlimeBoom::ExpSimulationComponent, 4)
