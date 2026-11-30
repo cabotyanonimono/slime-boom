@@ -24,10 +24,11 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
         OutputDebugStringA("✅ 正しいバージョンの PIX DLL のロードに成功！アタッチ可能です。\n");
     }
 #endif
-    
 
-#ifdef SB_EDIT
+
     SlimeBoom::ComponentRegistry::RegisterComponents();
+    
+#ifdef SB_EDIT
     engine::Engine::on_init.AddListener([] {
         editor::Editor::Instance()->Attach();
     });
