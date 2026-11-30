@@ -35556,6 +35556,145 @@
                                                 "m_level_height_": 20.0
                                             }
                                         }
+                                    },
+                                    {
+                                        "polymorphic_id": 15,
+                                        "ptr_wrapper": {
+                                            "id": 2147484456,
+                                            "data": {
+                                                "value0": {
+                                                    "value0": {
+                                                        "value0": {
+                                                            "m_guid_": "d62cee6a-8aa5-46e7-92e6-739e13f6c222",
+                                                            "m_name_": "MeshRenderer"
+                                                        },
+                                                        "value1": {
+                                                            "locked_ptr": {
+                                                                "polymorphic_id": 1073741824,
+                                                                "ptr_wrapper": {
+                                                                    "id": 797
+                                                                }
+                                                            }
+                                                        }
+                                                    },
+                                                    "shared_materials": [
+                                                        {
+                                                            "value0": {
+                                                                "m_guid_": "938ea45e-9e6b-4119-a106-125fc3ad6ff4",
+                                                                "m_type_": 2,
+                                                                "m_stored_reference_": {
+                                                                    "polymorphic_id": 0
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "value0": {
+                                                                "m_guid_": "4ac84fb2-26d9-4bcf-b4b2-ebeb7d521aa7",
+                                                                "m_type_": 2,
+                                                                "m_stored_reference_": {
+                                                                    "polymorphic_id": 0
+                                                                }
+                                                            }
+                                                        }
+                                                    ],
+                                                    "m_rendering_layer_": {
+                                                        "m_layer_names_": {
+                                                            "value0": "3D",
+                                                            "value1": "UI",
+                                                            "value2": "",
+                                                            "value3": "",
+                                                            "value4": "",
+                                                            "value5": "",
+                                                            "value6": "",
+                                                            "value7": "",
+                                                            "value8": "",
+                                                            "value9": "",
+                                                            "value10": "",
+                                                            "value11": "",
+                                                            "value12": "",
+                                                            "value13": "",
+                                                            "value14": "",
+                                                            "value15": ""
+                                                        },
+                                                        "m_masks_": 1
+                                                    }
+                                                },
+                                                "m_shared_mesh_": {
+                                                    "value0": {
+                                                        "m_guid_": "198a30da-2715-42ce-8bb0-4f850520c029",
+                                                        "m_type_": 2,
+                                                        "m_stored_reference_": {
+                                                            "polymorphic_id": 0
+                                                        }
+                                                    }
+                                                },
+                                                "m_cast_shadow_": true,
+                                                "m_instance_count_": 1,
+                                                "m_enable_calling_": false
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "polymorphic_id": 2147483746,
+                                        "polymorphic_name": "SlimeBoom::TreeGenerator",
+                                        "ptr_wrapper": {
+                                            "id": 2147484457,
+                                            "data": {
+                                                "cereal_class_version": 1,
+                                                "value0": {
+                                                    "value0": {
+                                                        "m_guid_": "d7dac7ca-dbee-43cd-8734-d0a985ec70d8",
+                                                        "m_name_": "TreeGenerator"
+                                                    },
+                                                    "value1": {
+                                                        "locked_ptr": {
+                                                            "polymorphic_id": 1073741824,
+                                                            "ptr_wrapper": {
+                                                                "id": 797
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "m_terrain_": {
+                                                    "value0": {
+                                                        "m_guid_": "a9d84818-16ff-47f8-8b2b-cd9b2903ab79",
+                                                        "m_type_": 2,
+                                                        "m_stored_reference_": {
+                                                            "polymorphic_id": 0
+                                                        }
+                                                    }
+                                                },
+                                                "m_tree_renderer_": {
+                                                    "value0": {
+                                                        "m_guid_": "d62cee6a-8aa5-46e7-92e6-739e13f6c222",
+                                                        "m_type_": 2,
+                                                        "m_stored_reference_": {
+                                                            "polymorphic_id": 0
+                                                        }
+                                                    }
+                                                },
+                                                "m_clear_target_": {
+                                                    "value0": {
+                                                        "m_guid_": "8db70d9d-f1a4-40c8-95bb-cd0f82a923b8",
+                                                        "m_type_": 2,
+                                                        "m_stored_reference_": {
+                                                            "polymorphic_id": 0
+                                                        }
+                                                    }
+                                                },
+                                                "m_tree_count_": 2000,
+                                                "m_seed_": 0,
+                                                "m_min_spacing_": 10.0,
+                                                "m_edge_margin_": 10.0,
+                                                "m_clear_radius_": 15.0,
+                                                "m_area_size_": 500.0,
+                                                "m_flat_only_": true,
+                                                "m_min_scale_": 0.8,
+                                                "m_max_scale_": 1.2,
+                                                "m_collider_radius_": 0.5,
+                                                "m_collider_height_": 6.0
+                                            }
+                                        }
                                     }
                                 ]
                             }
