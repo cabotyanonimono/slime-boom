@@ -8,6 +8,7 @@
 
 int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 {
+#ifdef _DEBUG
     const char* pixDllPath = "C:\\Program Files\\Microsoft PIX\\2601.15\\WinPixGpuCapturer.dll";
 
     HMODULE hPixModule = LoadLibraryA(pixDllPath);
@@ -22,11 +23,16 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
     {
         OutputDebugStringA("✅ 正しいバージョンの PIX DLL のロードに成功！アタッチ可能です。\n");
     }
+#endif
     
+
+#ifdef SB_EDIT
     SlimeBoom::ComponentRegistry::RegisterComponents();
     engine::Engine::on_init.AddListener([] {
         editor::Editor::Instance()->Attach();
     });
+#endif
+    
     engine::Engine::on_default_scene_creation.AddListener([] {
         SlimeBoom::DefaultSceneCreator::CreateDefaultScene();
     });
