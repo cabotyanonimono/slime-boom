@@ -1,0 +1,22 @@
+{
+    "data": {},
+    "guid": "8f5135d0-5162-4555-9bdc-9bcbd4cc350c",
+    "type": ".fbx",
+    "objects": [
+        {
+            "guid": "d615f688-d476-440b-9f28-28b0a510ecf5",
+            "name": "TreeTrunk",
+            "type_hint": "class engine::Material"
+        },
+        {
+            "guid": "76171b7f-a9b1-4815-a185-159a89091934",
+            "name": "TreeLeaves",
+            "type_hint": "class engine::Material"
+        },
+        {
+            "guid": "198a30da-2715-42ce-8bb0-4f850520c029",
+            "name": "Tree",
+            "type_hint": "class engine::Mesh"
+        }
+    ]
+}
