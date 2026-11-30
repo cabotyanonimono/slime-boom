@@ -19,6 +19,7 @@ static_assert(sizeof(TreeInstance) == 32, "TreeInstance must match TreeInstance 
 
 // マップ全体に木をランダム配置するComponent。
 // 当たり判定: 木ごとに子GameObjectを作りCapsuleColliderを付ける。Rigidbodyは親の"TreeColliders"に1つだけ付けて、
+// 木ごとにRigidbodyを付けたときにTriggerのペアが木の数の2乗に比例して増えるのを防いでいる。
 // 配置範囲はTerrainが設定されていればその全体、なければこのGameObjectを中心にArea Sizeの正方形になる。
 class TreeGenerator : public engine::Component
 {
