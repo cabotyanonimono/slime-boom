@@ -22,7 +22,8 @@ float4 PSMain(MeshVSOutput input) : SV_Target
     if (light_count == 0)
         return MainTex.Sample(smp, float2(input.uv.x, 1.0f - input.uv.y));
 
-    float3 brightness = CalcDiffuseLight(normalize(input.normal), input.worldpos) + AmbientLight();
+    float3 normal = normalize(input.normal);
+    float3 brightness = CalcDiffuseLight(normal, input.worldpos) + HemisphereAmbientLight(normal);
     float4 main_color = MainTex.Sample(smp, input.uv);
     return float4(main_color.rgb * brightness, main_color.a);
 }

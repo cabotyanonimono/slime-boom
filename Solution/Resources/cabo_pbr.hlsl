@@ -67,7 +67,7 @@ float4 PSMain(VSOutput input) : SV_TARGET
 
     float3 final_color = CalcPbrDirectLight(surface, input.worldpos, view_dir) * intensity;
     final_color += CalcEnvironmentSpecular(env_texture, surface, view_dir, fresnel) * env_intensity;
-    final_color += PbrAmbientLight(surface.albedo, fresnel, metallic) * ambient_influence;
+    final_color += CalcPbrAmbientLight(surface, view_dir) * ambient_influence;
     final_color += emission_color.rgb * emission_intensity;
 
     return float4(final_color, albedo_color.a);

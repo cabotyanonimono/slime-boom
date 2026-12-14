@@ -185,7 +185,7 @@ float4 PSMain(VSOutput input) : SV_TARGET
 
     // 3. 最終カラーの合成
     float3 final_color = direct_light + ibl_specular;
-    final_color += PbrAmbientLight(albedo, f, metallic) * ambient_influence;
+    final_color += PbrAmbientLight(albedo, normal, f, metallic) * ambient_influence;
     final_color += emission_color.rgb * emission_intensity;
 
     return float4(final_color, albedo_sample.a);

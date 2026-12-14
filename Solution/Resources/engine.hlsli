@@ -56,13 +56,22 @@ float3 AmbientLight()
     return ambient_color.rgb;
 }
 
+// 面の向きで変わる環境光。上向きは空の色、下向きは地面の照り返しの色に寄せて、日陰でも立体感が出るようにする
+static const float3 SKY_AMBIENT_TINT = float3(1.25f, 1.45f, 1.75f);
+static const float3 GROUND_AMBIENT_TINT = float3(0.75f, 0.70f, 0.55f);
+
+float3 HemisphereAmbientLight(float3 normal)
+{
+    return AmbientLight() * lerp(GROUND_AMBIENT_TINT, SKY_AMBIENT_TINT, normal.y * 0.5f + 0.5f);
+}
+
 // PBRシェーダー用の環境光 (拡散 + 鏡面)
 // Basic系シェーダー(albedo × ambient)と同じ絶対量になるよう、マテリアルの intensity は掛けない
 // 金属は kD が小さいので、鏡面成分(F)で環境光を受ける
-float3 PbrAmbientLight(float3 albedo, float3 f, float metallic)
+float3 PbrAmbientLight(float3 albedo, float3 normal, float3 f, float metallic)
 {
     float3 kd = (1.0f - f) * (1.0f - metallic);
-    return (kd * albedo + f) * AmbientLight();
+    return (kd * albedo + f) * HemisphereAmbientLight(normal);
 }
 
 #endif

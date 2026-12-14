@@ -99,6 +99,21 @@ float3 CalcViewFresnel(PbrSurface surface, float3 view_dir)
     return min(FresnelSchlick(n_dot_v, f0), 1.0f);
 }
 
+// 環境光用のフレネル反射率。粗い面ほど浅い角度の反射を抑えて、遠くの面が白っぽくならないようにする
+float3 CalcAmbientFresnel(PbrSurface surface, float3 view_dir)
+{
+    float n_dot_v = saturate(dot(surface.normal, view_dir));
+    float3 f0 = lerp(float3(0.04f, 0.04f, 0.04f), surface.albedo, surface.metallic);
+    float3 f90 = max((1.0f - surface.roughness).xxx, f0);
+    return saturate(f0 + (f90 - f0) * pow(1.0f - n_dot_v, 5.0f));
+}
+
+// 面の向きと粗さを考えた環境光
+float3 CalcPbrAmbientLight(PbrSurface surface, float3 view_dir)
+{
+    return PbrAmbientLight(surface.albedo, surface.normal, CalcAmbientFresnel(surface, view_dir), surface.metallic);
+}
+
 // 環境マップの映り込み
 float3 CalcEnvironmentSpecular(TextureCube env_map, PbrSurface surface, float3 view_dir, float3 fresnel)
 {

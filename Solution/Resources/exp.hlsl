@@ -34,7 +34,7 @@ float4 PSMain(MeshVSOutput input) : SV_Target
     float3 brightness = CalcDiffuseLight(normal, input.worldpos);
     float4 albedo_color = MainTex.Sample(smp, input.uv);
 
-    float3 lighting_color;
+    float3 lighting_color = float3(0.0f, 0.0f, 0.0f);
     for (uint i = 0; i < light_count; ++i)
     {
         float3 light_dir;
@@ -42,7 +42,7 @@ float4 PSMain(MeshVSOutput input) : SV_Target
             light_dir = normalize(-GetLight(i).direction);
         else
             light_dir = normalize(GetLight(i).pos - input.worldpos);
-        lighting_color = CalcLighting(albedo_color.rgb, 0.0f, 0.0f, normal, light_dir, camera_dir);
+        lighting_color += CalcLighting(albedo_color.rgb, 0.0f, 0.0f, normal, light_dir, camera_dir);
     }
 
     brightness += 2.0f;

@@ -107,6 +107,46 @@ float4 CalcSlimeAlbedo(uint instance_id, float2 uv)
     return SampleSlimeTexture(type_params.texture_index, uv) * type_params.albedo_tint;
 }
 
+// ---- ゼリーの質感 ----
+static const float SCATTER_WRAP = 0.6f;           // 光が影側へ回り込む量
+static const float SCATTER_STRENGTH = 0.12f;      // 回り込んだ光の強さ
+static const float BACKLIGHT_STRENGTH = 0.35f;    // 逆光で透ける光の強さ
+static const float RIM_POWER = 2.5f;              // 大きいほど縁の光が細くなる
+static const float RIM_STRENGTH = 1.6f;           // 縁の光の強さ
+static const float SCATTER_SHADOW_OFFSET = 1.5f;  // 自分の影を避けるために、影を調べる位置を光の方向へずらす距離
+
+// 体の中を通ってきた光。影側に回り込む光と、逆光で透ける光の合計
+float3 CalcSlimeScatter(float3 albedo, float3 normal, float3 world_pos, float3 view_dir, float size_scale)
+{
+    const int cascade_index = CalcCascadeIndex(world_pos);
+
+    float3 scatter = float3(0.0f, 0.0f, 0.0f);
+    for (uint i = 0; i < light_count; ++i)
+    {
+        Light light = GetLight(i);
+        float3 to_light = light.type == LIGHT_TYPE_DIRECTIONAL ? -light.direction : light.pos - world_pos;
+        float3 shadow_pos = world_pos + normalize(to_light) * SCATTER_SHADOW_OFFSET * size_scale;
+
+        float3 light_dir;
+        float3 radiance = CalcLightRadiance(light, shadow_pos, cascade_index, light_dir);
+
+        float n_dot_l = dot(normal, light_dir);
+        float wrapped = saturate((n_dot_l + SCATTER_WRAP) / (1.0f + SCATTER_WRAP)) - saturate(n_dot_l);
+        float backlight = pow(saturate(dot(view_dir, -light_dir)), 4.0f);
+        scatter += radiance * (max(wrapped, 0.0f) * SCATTER_STRENGTH + backlight * BACKLIGHT_STRENGTH);
+    }
+    return albedo * scatter;
+}
+
+// 縁ほど明るくする光。体の色を残したまま、周りの明るさに合わせて光らせる
+float3 CalcSlimeRim(float3 albedo, float3 normal, float3 view_dir)
+{
+    float rim = pow(1.0f - saturate(dot(normal, view_dir)), RIM_POWER);
+    // 下側の縁は地面に近いので弱める
+    rim *= saturate(normal.y * 0.5f + 0.7f);
+    return (albedo + 0.25f) * HemisphereAmbientLight(normal) * rim * RIM_STRENGTH;
+}
+
 float4 PSMain(VSOutput input) : SV_Target
 {
     Dithering(input.svpos.xy, input.worldpos, camera_pos, player_pos, dithering_radius);
@@ -124,7 +164,11 @@ float4 PSMain(VSOutput input) : SV_Target
 
     float3 final_color = CalcPbrDirectLight(surface, input.worldpos, view_dir) * intensity;
     final_color += CalcEnvironmentSpecular(env_texture, surface, view_dir, fresnel) * env_intensity;
-    final_color += PbrAmbientLight(surface.albedo, fresnel, metallic) * ambient_influence;
+    final_color += CalcPbrAmbientLight(surface, view_dir) * ambient_influence;
+
+    float size_scale = GetSlimeTypeParams(slimes[input.instance_id].slime_type).size_scale;
+    final_color += CalcSlimeScatter(surface.albedo, surface.normal, input.worldpos, view_dir, size_scale) * intensity;
+    final_color += CalcSlimeRim(surface.albedo, surface.normal, view_dir);
     return float4(final_color, albedo_color.a);
 }
 

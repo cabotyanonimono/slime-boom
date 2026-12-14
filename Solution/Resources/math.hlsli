@@ -29,4 +29,16 @@ float rand(float2 seed)
 	return frac(sin(dot(seed, float2(12.9898, 78.233))) * 43758.5453);
 }
 
+// なめらかに変化する0..1のノイズ
+float ValueNoise(float2 pos)
+{
+    float2 cell = floor(pos);
+    float2 t = frac(pos);
+    t = t * t * (3.0f - 2.0f * t);
+
+    float bottom = lerp(rand(cell), rand(cell + float2(1.0f, 0.0f)), t.x);
+    float top = lerp(rand(cell + float2(0.0f, 1.0f)), rand(cell + float2(1.0f, 1.0f)), t.x);
+    return lerp(bottom, top, t.y);
+}
+
 #endif

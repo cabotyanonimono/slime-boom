@@ -20,6 +20,18 @@ cbuffer Params : register(b0)
     float ambient_influence; // 環境光の影響度 (1 = そのまま, 0 = 環境光なし)
 }
 
+// 草の色むら。広い範囲で色を変えて、同じテクスチャの繰り返しを目立たなくする
+static const float GRASS_VARIATION_SCALE = 0.06f; // 大きいほどむらが細かい
+static const float3 GRASS_DRY_TINT = float3(1.25f, 1.08f, 0.75f);
+static const float3 GRASS_LUSH_TINT = float3(0.80f, 0.98f, 0.90f);
+
+float3 GrassVariation(float3 world_pos)
+{
+    float2 pos = world_pos.xz * GRASS_VARIATION_SCALE;
+    float noise = ValueNoise(pos) * 0.65f + ValueNoise(pos * 3.1f) * 0.35f;
+    return lerp(GRASS_LUSH_TINT, GRASS_DRY_TINT, smoothstep(0.25f, 0.75f, noise));
+}
+
 struct VSOutput
 {
     float4 svpos : SV_POSITION;
@@ -51,6 +63,7 @@ float4 PSMain(VSOutput input) : SV_TARGET
     float2 grass_uv = input.uv * grass_tiling;
     float2 rock_uv = input.uv * rock_tiling;
     float4 grass_color = grass_albedo.Sample(smp, grass_uv);
+    grass_color.rgb *= GrassVariation(input.worldpos);
     float4 rock_color = rock_albedo.Sample(smp, rock_uv);
 
     // 境目は岩の明るさで少し崩して、まっすぐな線にならないようにする
@@ -73,9 +86,8 @@ float4 PSMain(VSOutput input) : SV_TARGET
     surface.roughness = lerp(rock_roughness, grass_roughness, grass_weight);
 
     float3 view_dir = normalize(camera_pos - input.worldpos);
-    float3 fresnel = CalcViewFresnel(surface, view_dir);
 
     float3 final_color = CalcPbrDirectLight(surface, input.worldpos, view_dir) * intensity;
-    final_color += PbrAmbientLight(surface.albedo, fresnel, surface.metallic) * ambient_influence;
+    final_color += CalcPbrAmbientLight(surface, view_dir) * ambient_influence;
     return float4(final_color, 1.0f);
 }

@@ -16,6 +16,7 @@ float4 PSMain(MeshVSOutput input) : SV_TARGET
     if (light_count == 0)
         return color;
 
-    float3 brightness = CalcDiffuseLight(normalize(input.normal), input.worldpos) + AmbientLight();
+    float3 normal = normalize(input.normal);
+    float3 brightness = CalcDiffuseLight(normal, input.worldpos) + HemisphereAmbientLight(normal);
     return float4(color.rgb * brightness, color.a);
 }
