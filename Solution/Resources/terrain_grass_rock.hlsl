@@ -1,9 +1,7 @@
 // TerrainGrid用のシェーダー。
 // 法線が上を向いている面(平地・坂)は草、それ以外(崖・段差の側面)は岩にする。
-#include "engine.hlsli"
-#include "Light.hlsli"
-#include "util.hlsli"
 #include "cabo_pbr.hlsli"
+#include "mesh_common.hlsli"
 
 Texture2D grass_albedo : register(t0);
 Texture2D grass_normal : register(t1);
@@ -22,6 +20,18 @@ cbuffer Params : register(b0)
     float ambient_influence; // 環境光の影響度 (1 = そのまま, 0 = 環境光なし)
 }
 
+// 草の色むら。広い範囲で色を変えて、同じテクスチャの繰り返しを目立たなくする
+static const float GRASS_VARIATION_SCALE = 0.06f; // 大きいほどむらが細かい
+static const float3 GRASS_DRY_TINT = float3(1.25f, 1.08f, 0.75f);
+static const float3 GRASS_LUSH_TINT = float3(0.80f, 0.98f, 0.90f);
+
+float3 GrassVariation(float3 world_pos)
+{
+    float2 pos = world_pos.xz * GRASS_VARIATION_SCALE;
+    float noise = ValueNoise(pos) * 0.65f + ValueNoise(pos * 3.1f) * 0.35f;
+    return lerp(GRASS_LUSH_TINT, GRASS_DRY_TINT, smoothstep(0.25f, 0.75f, noise));
+}
+
 struct VSOutput
 {
     float4 svpos : SV_POSITION;
@@ -37,7 +47,7 @@ VSOutput VSMain(VSInput input)
     VSOutput output = (VSOutput)0;
 
     float4 world_pos = mul(World, float4(input.pos, 1.0f));
-    output.svpos = mul(Proj, mul(View, world_pos));
+    output.svpos = WorldToClip(world_pos);
     output.normal = normalize(mul((float3x3)World, input.normal));
     output.tangent = normalize(mul((float3x3)World, input.tangent.xyz));
     output.tangent_sign = input.tangent.w;
@@ -53,6 +63,7 @@ float4 PSMain(VSOutput input) : SV_TARGET
     float2 grass_uv = input.uv * grass_tiling;
     float2 rock_uv = input.uv * rock_tiling;
     float4 grass_color = grass_albedo.Sample(smp, grass_uv);
+    grass_color.rgb *= GrassVariation(input.worldpos);
     float4 rock_color = rock_albedo.Sample(smp, rock_uv);
 
     // 境目は岩の明るさで少し崩して、まっすぐな線にならないようにする
@@ -61,35 +72,22 @@ float4 PSMain(VSOutput input) : SV_TARGET
     float grass_weight = smoothstep(grass_threshold - half_width, grass_threshold + half_width,
                                     geometry_normal.y + (rock_height - 0.25f) * blend_width);
 
-    float3 grass_n = CalcNormalWithNormalMap(grass_normal, grass_uv, geometry_normal, input.tangent, input.tangent_sign);
-    float3 rock_n = CalcNormalWithNormalMap(rock_normal, rock_uv, geometry_normal, input.tangent, input.tangent_sign);
-    float3 normal = normalize(lerp(rock_n, grass_n, grass_weight));
-
     float3 albedo = lerp(rock_color.rgb, grass_color.rgb, grass_weight);
-    float roughness = lerp(rock_roughness, grass_roughness, grass_weight);
-    const float metallic = 0.0f;
-
     if (light_count == 0)
         return float4(albedo, 1.0f);
 
-    float4 view_pos = mul(View, float4(input.worldpos, 1.0));
-    int cascade_index = CalcCascadeIndex(abs(view_pos.z));
-    int shadow_map_offset = 0;
+    float3 grass_n = CalcNormalWithNormalMap(grass_normal, grass_uv, geometry_normal, input.tangent, input.tangent_sign);
+    float3 rock_n = CalcNormalWithNormalMap(rock_normal, rock_uv, geometry_normal, input.tangent, input.tangent_sign);
+
+    PbrSurface surface;
+    surface.albedo = albedo;
+    surface.normal = normalize(lerp(rock_n, grass_n, grass_weight));
+    surface.metallic = 0.0f;
+    surface.roughness = lerp(rock_roughness, grass_roughness, grass_weight);
 
     float3 view_dir = normalize(camera_pos - input.worldpos);
 
-    float3 direct_light = float3(0.0f, 0.0f, 0.0f);
-    for (int i = 0; i < light_count; ++i)
-    {
-        float3 light_dir;
-        float3 radiance = CalcLightRadiance(GetLight(i), input.worldpos, cascade_index, shadow_map_offset, light_dir);
-        direct_light += CalcLighting(albedo, metallic, roughness, normal, light_dir, view_dir) * radiance;
-    }
-    direct_light *= intensity;
-
-    float n_dot_v = saturate(dot(normal, view_dir));
-    float3 f = min(FresnelSchlick(n_dot_v, float3(0.04f, 0.04f, 0.04f)), 1.0f);
-
-    float3 final_color = direct_light + PbrAmbientLight(albedo, f, metallic) * ambient_influence;
+    float3 final_color = CalcPbrDirectLight(surface, input.worldpos, view_dir) * intensity;
+    final_color += CalcPbrAmbientLight(surface, view_dir) * ambient_influence;
     return float4(final_color, 1.0f);
 }

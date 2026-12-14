@@ -30,8 +30,7 @@ VSOutput VSMain(VSInput input, uint instance_id : SV_InstanceID)
 {
     VSOutput output = (VSOutput)0;
 
-    uint index = instance_id;
-    SlimeDeathParticle p = slime_death_particles[index];
+    SlimeDeathParticle p = slime_death_particles[instance_id];
 
     if (p.state != DEATH_PARTICLE_STATE_ALIVE)
     {

@@ -20,6 +20,12 @@ struct VSOutput
     float4 color : COLOR;
 };
 
+// マテリアルの値が0(未設定)のときは既定値を使う
+float ValueOrDefault(float value, float default_value)
+{
+    return value > 0.0f ? value : default_value;
+}
+
 float4 ColorOrDefault(float4 color, float4 default_color)
 {
     return any(color) ? color : default_color;
@@ -29,8 +35,7 @@ VSOutput VSMain(VSInput input, uint instance_id : SV_InstanceID)
 {
     VSOutput output = (VSOutput)0;
 
-    uint index = instance_id;
-    SlimeExplosionParticle p = slime_explosion_particles[index];
+    SlimeExplosionParticle p = slime_explosion_particles[instance_id];
 
     if (p.state != EXPLOSION_PARTICLE_STATE_ALIVE)
     {
@@ -41,7 +46,10 @@ VSOutput VSMain(VSInput input, uint instance_id : SV_InstanceID)
     float2 corner = input.pos.xy;
     float t = saturate(p.life_ratio);
 
-    float size = (explosion_particle_size > 0.0f ? explosion_particle_size : 0.75f) * lerp(explosion_particle_size_random_min > 0.0f ? explosion_particle_size_random_min : 0.6f, explosion_particle_size_random_max > 0.0f ? explosion_particle_size_random_max : 1.4f, p.random) * (1.0f - t * t);
+    float size = ValueOrDefault(explosion_particle_size, 0.75f);
+    size *= lerp(ValueOrDefault(explosion_particle_size_random_min, 0.6f),
+                 ValueOrDefault(explosion_particle_size_random_max, 1.4f), p.random);
+    size *= 1.0f - t * t;
 
     float4 view_pos = mul(View, float4(p.position, 1.0f));
     view_pos.xy += corner * size;
@@ -64,6 +72,6 @@ float4 PSMain(VSOutput input) : SV_Target
     float falloff = saturate(1.0f - d);
     float core = falloff * falloff;
 
-    float3 rgb = input.color.rgb * (1.0f + core * (explosion_particle_glow > 0.0f ? explosion_particle_glow : 1.5f));
+    float3 rgb = input.color.rgb * (1.0f + core * ValueOrDefault(explosion_particle_glow, 1.5f));
     return float4(rgb, input.color.a * falloff);
 }

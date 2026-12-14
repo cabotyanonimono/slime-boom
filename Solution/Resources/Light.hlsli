@@ -45,14 +45,15 @@ float CalcShadow(float3 world_pos, int shadow_map_index)
     return SampleShadow(world_pos, shadow_map_index);
 }
 
-int CalcCascadeIndex(float depth)
+// ワールド座標から、使う影のカスケードを選ぶ
+int CalcCascadeIndex(float3 world_pos)
 {
-    return SelectCascade(depth);
+    const float view_depth = abs(mul(View, float4(world_pos, 1.0f)).z);
+    return SelectCascade(view_depth);
 }
 
 // 1ライト分の入射光 (色 × 強度 × 減衰 × 影) を返す。N·L は含まない (BRDF側で掛ける)
-// shadow_map_offset は旧エンジンとの互換のために残している（CRSではライトが影の位置を持つので使わない）
-float3 CalcLightRadiance(Light light, float3 world_pos, int cascade_index, inout int shadow_map_offset, out float3 light_dir)
+float3 CalcLightRadiance(Light light, float3 world_pos, int cascade_index, out float3 light_dir)
 {
     float3 radiance = float3(0, 0, 0);
     int shadow_map_index = 0;
@@ -87,16 +88,15 @@ float3 CalcLightRadiance(Light light, float3 world_pos, int cascade_index, inout
 }
 
 // 全ライトの拡散光 (N·L × 色 × 強度 × 影) の合計。環境光は含まない (AmbientLight() を足すこと)
-float3 CalcAllShadow(float depth, float3 normal, float3 world_pos)
+float3 CalcDiffuseLight(float3 normal, float3 world_pos)
 {
-    const int cascade_index = CalcCascadeIndex(depth);
-    int shadow_map_offset = 0;
+    const int cascade_index = CalcCascadeIndex(world_pos);
 
     float3 brightness = float3(0, 0, 0);
     for (uint i = 0; i < light_count; ++i)
     {
         float3 light_dir;
-        const float3 radiance = CalcLightRadiance(GetLight(i), world_pos, cascade_index, shadow_map_offset, light_dir);
+        const float3 radiance = CalcLightRadiance(GetLight(i), world_pos, cascade_index, light_dir);
         brightness += saturate(dot(normal, light_dir)) * radiance;
     }
     return brightness;

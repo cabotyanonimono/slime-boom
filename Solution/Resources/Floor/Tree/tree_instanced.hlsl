@@ -1,5 +1,6 @@
-#include "../../engine.hlsli"
 #include "../../Light.hlsli"
+#include "../../math.hlsli"
+#include "../../mesh_common.hlsli"
 
 // 木をインスタンシングで描く単色シェーダー。
 // tree_instances の1要素が木1本分で、TreeGeneratorが位置・スケール・Y軸回転を書き込む。
@@ -27,7 +28,10 @@ struct VSOutput
     float4 svpos : SV_POSITION;
     float3 normal : NORMAL;
     float3 worldpos : TEXCOORD0;
+    nointerpolation float tint : TEXCOORD1; // 木ごとの明るさの違い
 };
+
+static const float TREE_TINT_RANGE = 0.25f;
 
 float3 RotateY(float3 v, float2 sin_cos)
 {
@@ -45,24 +49,21 @@ VSOutput VSMain(VSInput input, uint instance_id : SV_InstanceID)
     VSOutput output = (VSOutput)0;
 
     const float3 world_pos = ToWorld(input.pos, instance_id);
-    output.svpos = mul(Proj, mul(View, float4(world_pos, 1.0f)));
+    output.svpos = WorldToClip(float4(world_pos, 1.0f));
     output.normal = normalize(RotateY(input.normal, tree_instances[instance_id].rotation));
     output.worldpos = world_pos;
+    output.tint = 1.0f + (rand(floor(tree_instances[instance_id].position.xz)) - 0.5f) * 2.0f * TREE_TINT_RANGE;
     return output;
 }
 
 float4 PSMain(VSOutput input) : SV_TARGET
 {
     if (light_count == 0)
-    {
         return color;
-    }
 
-    const float4 view_pos = mul(View, float4(input.worldpos, 1.0));
-    const float depth = abs(view_pos.z);
-    const float3 brightness = CalcAllShadow(depth, normalize(input.normal), input.worldpos);
-
-    return float4(color.rgb * (brightness + AmbientLight()), color.a);
+    const float3 normal = normalize(input.normal);
+    const float3 brightness = CalcDiffuseLight(normal, input.worldpos) + HemisphereAmbientLight(normal);
+    return float4(color.rgb * input.tint * brightness, color.a);
 }
 
 // 影用。VSMainと同じ位置に置いて深度だけを書く(view_projectionはライトの行列)

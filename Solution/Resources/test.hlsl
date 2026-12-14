@@ -159,10 +159,7 @@ float4 PSMain(VSOutput input) : SV_TARGET
         return float4(mainColor.rgb, mainColor.a);
     }
 
-    float4 viewPos = mul(View, float4(input.worldpos, 1.0));
-    float depth = abs(viewPos.z);
-    int cascade_index = CalcCascadeIndex(depth);
-    int shadow_map_offset = 0;
+    int cascade_index = CalcCascadeIndex(input.worldpos);
 
     float3 view_dir = normalize(camera_pos - input.worldpos);
 
@@ -171,7 +168,7 @@ float4 PSMain(VSOutput input) : SV_TARGET
     for (int i = 0; i < light_count; ++i)
     {
         float3 light_dir;
-        float3 radiance = CalcLightRadiance(GetLight(i), input.worldpos, cascade_index, shadow_map_offset, light_dir);
+        float3 radiance = CalcLightRadiance(GetLight(i), input.worldpos, cascade_index, light_dir);
         direct_light += CalcLighting(albedo, metallic, roughness, normal, light_dir, view_dir) * radiance;
     }
     direct_light *= intensity;
@@ -188,7 +185,7 @@ float4 PSMain(VSOutput input) : SV_TARGET
 
     // 3. 最終カラーの合成
     float3 final_color = direct_light + ibl_specular;
-    final_color += PbrAmbientLight(albedo, f, metallic) * ambient_influence;
+    final_color += PbrAmbientLight(albedo, normal, f, metallic) * ambient_influence;
     final_color += emission_color.rgb * emission_intensity;
 
     return float4(final_color, albedo_sample.a);
