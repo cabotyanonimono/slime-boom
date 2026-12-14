@@ -5,6 +5,7 @@
 #include "Windows.h"
 #include "Editor/editor.h"
 #include "SlimeBoom/default_scene_creator.h"
+#include "SlimeBoom/Utils/macros.h"
 
 int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 {
