@@ -125,7 +125,11 @@ float3 CalcSlimeScatter(float3 albedo, float3 normal, float3 world_pos, float3 v
     {
         Light light = GetLight(i);
         float3 to_light = light.type == LIGHT_TYPE_DIRECTIONAL ? -light.direction : light.pos - world_pos;
-        float3 shadow_pos = world_pos + normalize(to_light) * SCATTER_SHADOW_OFFSET * size_scale;
+        float shadow_offset = SCATTER_SHADOW_OFFSET * size_scale;
+        // スポットライトを通り越すと光の向きが逆になるので、ライトの手前までに抑える
+        if (light.type != LIGHT_TYPE_DIRECTIONAL)
+            shadow_offset = min(shadow_offset, length(to_light) * 0.5f);
+        float3 shadow_pos = world_pos + normalize(to_light) * shadow_offset;
 
         float3 light_dir;
         float3 radiance = CalcLightRadiance(light, shadow_pos, cascade_index, light_dir);
