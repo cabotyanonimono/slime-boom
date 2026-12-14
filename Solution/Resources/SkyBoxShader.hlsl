@@ -21,22 +21,6 @@ struct VSOutput
     float3 local_pos : TEXCOORD1;
 };
 
-float3x3 ExtractRotation(float4x4 m)
-{
-    return float3x3(
-        m[0].xyz,
-        m[1].xyz,
-        m[2].xyz
-        );
-}
-
-static const float4x4 identityMatrix = {
-    1, 0, 0, 0,
-    0, 1, 0, 0,
-    0, 0, 1, 0,
-    0, 0, 0, 1
-};
-
 VSOutput VSMain(VSInput input)
 {
     VSOutput output = (VSOutput)0;

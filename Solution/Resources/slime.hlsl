@@ -1,11 +1,8 @@
 #define SLIME_TYPE_PARAMS_REGISTER t5
-#include "Light.hlsli"
-#include "engine.hlsli"
-#include "slime.hlsli"
-
-#include "dithering.hlsli"
-#include "math.hlsli"
 #include "cabo_pbr.hlsli"
+#include "dithering.hlsli"
+#include "mesh_common.hlsli"
+#include "slime.hlsli"
 
 cbuffer DamageColor : register(b0)
 {
@@ -61,21 +58,24 @@ struct VSOutput
 
 // スライムの頂点をワールド座標に変換する（VSMainとVSShadowで共通）
 // rot: 進行方向への回転（法線の変換に使う）
+// 動かし方を変えたら slime_motion_vectors.hlsl の SlimeLocalToWorld も同じように変えること
 float4 SlimeToWorld(float3 pos, uint instance_id, out float3x3 rot)
 {
-    float4 local_pos = float4(pos, 1.0f);
+    SlimeData slime = slimes[instance_id];
 
-    local_pos.xyz = mul(EulerToRotationMatrix(slimes[instance_id].rotation), local_pos.xyz);
+    float3 local_pos = mul(EulerToRotationMatrix(slime.rotation), pos);
+    local_pos *= GetSlimeTypeParams(slime.slime_type).size_scale;
 
-    local_pos.xyz *= GetSlimeTypeParams(slimes[instance_id].slime_type).size_scale;
+    // ぷるぷる揺らす。instance_idで揺れのタイミングをずらす
+    local_pos.z += sin(time.x * 5.0f + local_pos.y * 0.03f + instance_id) * 5.15f;
+    local_pos.y += sin(time.x * 5.0f + local_pos.z * 0.03f + instance_id) * 5.15f;
 
-    rot = LookRotation(normalize(float3(slimes[instance_id].velocity.x, 0.0f, slimes[instance_id].velocity.z)), float3(0, 1, 0));
-	local_pos.z += sin(time.x * 5.0f + local_pos.y * 0.03f + instance_id) * 5.15f;
-	local_pos.y += sin(time.x * 5.0f + local_pos.z * 0.03f + instance_id) * 5.15f;
-	local_pos.xyz = mul(rot, local_pos.xyz);
+    // 進行方向を向かせる
+    rot = LookRotation(normalize(float3(slime.velocity.x, 0.0f, slime.velocity.z)), float3(0, 1, 0));
+    local_pos = mul(rot, local_pos);
 
-    float4 world_pos = mul(World, local_pos);
-    world_pos.xyz += slimes[instance_id].position;
+    float4 world_pos = mul(World, float4(local_pos, 1.0f));
+    world_pos.xyz += slime.position;
     return world_pos;
 }
 
@@ -85,16 +85,10 @@ VSOutput VSMain(VSInput input, uint instance_id : SV_InstanceID)
 
     float3x3 rot;
     float4 world_pos = SlimeToWorld(input.pos, instance_id, rot);
-    float3 local_normal = mul(rot, input.normal);
 
-    float4 proj_pos = mul(Proj, mul(View, world_pos));
-
-    float3 world_normal = mul((float3x3)World, local_normal);
-    float3 world_tangent = mul((float3x3)World, input.tangent);
-
-    output.svpos = proj_pos;
-    output.normal = normalize(world_normal);
-    output.tangent = normalize(world_tangent);
+    output.svpos = WorldToClip(world_pos);
+    output.normal = normalize(mul((float3x3)World, mul(rot, input.normal)));
+    output.tangent = normalize(mul((float3x3)World, input.tangent.xyz));
     output.tangent_sign = input.tangent.w;
     output.color = input.color;
     output.uv = input.uv;
@@ -103,41 +97,34 @@ VSOutput VSMain(VSInput input, uint instance_id : SV_InstanceID)
     return output;
 }
 
+// ダメージを受けた直後は damage_color、それ以外は種類ごとのテクスチャと色
+float4 CalcSlimeAlbedo(uint instance_id, float2 uv)
+{
+    if (slimes[instance_id].damage_color_timer > 0.0f)
+        return damage_color;
+
+    SlimeTypeParams type_params = GetSlimeTypeParams(slimes[instance_id].slime_type);
+    return SampleSlimeTexture(type_params.texture_index, uv) * type_params.albedo_tint;
+}
+
 float4 PSMain(VSOutput input) : SV_Target
 {
-    float3 normal = normalize(input.normal);
     Dithering(input.svpos.xy, input.worldpos, camera_pos, player_pos, dithering_radius);
-    float4 viewPos = mul(View, float4(input.worldpos, 1.0));
-    float depth = abs(viewPos.z);
-    int cascade_index = CalcCascadeIndex(depth);
-    int shadow_map_offset = 0;
 
-    SlimeTypeParams type_params = GetSlimeTypeParams(slimes[input.instance_id].slime_type);
-    float4 albedo_color = slimes[input.instance_id].damage_color_timer <= 0.0f
-                              ? SampleSlimeTexture(type_params.texture_index, input.uv) * type_params.albedo_tint
-                              : damage_color;
+    float4 albedo_color = CalcSlimeAlbedo(input.instance_id, input.uv);
 
-    // 直接光: Σ BRDF × N·L × radiance
-    float3 direct_light = float3(0.0f, 0.0f, 0.0f);
+    PbrSurface surface;
+    surface.albedo = albedo_color.rgb;
+    surface.normal = normalize(input.normal);
+    surface.metallic = metallic;
+    surface.roughness = roughness;
+
     float3 view_dir = normalize(camera_pos - input.worldpos);
-    for (int i = 0; i < light_count; ++i)
-    {
-        float3 light_dir;
-        float3 radiance = CalcLightRadiance(GetLight(i), input.worldpos, cascade_index, shadow_map_offset, light_dir);
-        direct_light += CalcLighting(albedo_color.rgb, metallic, roughness, normal, light_dir, view_dir) * radiance;
-    }
-    direct_light *= intensity;
+    float3 fresnel = CalcViewFresnel(surface, view_dir);
 
-    float3 r = reflect(-view_dir, normal);
-    float3 env_specular = env_texture.Sample(smp, r).rgb;
-
-    float n_dot_v = saturate(dot(normal, view_dir));
-    float3 f0 = lerp(float3(0.04f, 0.04f, 0.04f), albedo_color.rgb, metallic);
-    float3 f = min(FresnelSchlick(n_dot_v, f0), 1.0f);
-    float3 ibl_specular = env_specular * f * (1.0f - roughness) * env_intensity;
-
-    float3 final_color = direct_light + ibl_specular;
-    final_color += PbrAmbientLight(albedo_color.rgb, f, metallic) * ambient_influence;
+    float3 final_color = CalcPbrDirectLight(surface, input.worldpos, view_dir) * intensity;
+    final_color += CalcEnvironmentSpecular(env_texture, surface, view_dir, fresnel) * env_intensity;
+    final_color += PbrAmbientLight(surface.albedo, fresnel, metallic) * ambient_influence;
     return float4(final_color, albedo_color.a);
 }
 
