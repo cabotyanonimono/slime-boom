@@ -1,20 +1,20 @@
 {
     "data": {},
-    "guid": "672a8b99-76f8-44a7-a8f8-dd278dd797ce",
+    "guid": "e010d586-a3cd-4555-b493-ba402cd13da7",
     "type": ".fbx",
     "objects": [
         {
-            "guid": "5576401d-3b19-4653-8b4e-a175984c1797",
+            "guid": "011722ac-6ecd-4a64-8c66-23767abc6a13",
             "name": "Nature_Mat_01.001",
             "type_hint": "class engine::Material"
         },
         {
-            "guid": "aa7d9dc3-f264-4cb3-95f5-61d6101daf0e",
+            "guid": "47a54cba-3ba9-4563-a057-ae847dd6b115",
             "name": "Icosphere.083",
             "type_hint": "class engine::Mesh"
         },
         {
-            "guid": "96bf3681-8cf6-4400-b6e2-f3ff9938c091",
+            "guid": "0666d855-747c-46a4-88b8-e2c739f3fa7f",
             "name": "Icosphere.001",
             "type_hint": "class engine::Mesh"
         }
