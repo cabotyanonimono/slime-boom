@@ -14068,8 +14068,8 @@
                                                                 "value2": 1.0,
                                                                 "value3": 1.0
                                                             },
-                                                            "max_hp": 15,
-                                                            "speed_scale": 1.0,
+                                                            "max_hp": 75,
+                                                            "speed_scale": 1.5,
                                                             "size_scale": 1.0,
                                                             "texture_index": 0
                                                         }
@@ -14089,7 +14089,7 @@
                                                                 "value2": 1.0,
                                                                 "value3": 1.0
                                                             },
-                                                            "max_hp": 15,
+                                                            "max_hp": 100,
                                                             "speed_scale": 1.5,
                                                             "size_scale": 1.0,
                                                             "texture_index": 1
@@ -14110,8 +14110,8 @@
                                                                 "value2": 1.0,
                                                                 "value3": 1.0
                                                             },
-                                                            "max_hp": 45,
-                                                            "speed_scale": 1.0,
+                                                            "max_hp": 450,
+                                                            "speed_scale": 1.5,
                                                             "size_scale": 1.5,
                                                             "texture_index": 2
                                                         }

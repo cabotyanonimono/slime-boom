@@ -8,7 +8,7 @@ namespace SlimeBoom
 // 経験値オーブのシミュレーション用バッファをGPUに用意し、獲得数をCPU側から参照できるようにするComponent。
 class ExpSimulationComponent : public engine::Component
 {
-    static constexpr size_t kMaxExpBufferSize = 1024;
+    static constexpr size_t kMaxExpBufferSize = 262144;
 
     engine::AssetPtr<ComputeResult> m_compute_result_;
     engine::AssetPtr<engine::ComputeShaderComponent> m_exp_update_;
