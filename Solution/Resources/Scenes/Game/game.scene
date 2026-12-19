@@ -46,7 +46,7 @@
                                                 },
                                                 "m_local_position_": {
                                                     "v.x": 0.0,
-                                                    "v.y": 60.0,
+                                                    "v.y": 80.0,
                                                     "v.z": 0.0
                                                 },
                                                 "m_local_rotation_": {
@@ -9501,7 +9501,7 @@
                                                                                                         "hp": 100.0,
                                                                                                         "speed": 1.0,
                                                                                                         "attack_speed": 1.0,
-                                                                                                        "attack_power": 1.0,
+                                                                                                        "attack_power": 5.0,
                                                                                                         "level": 0,
                                                                                                         "avoid_time": 0.25,
                                                                                                         "avoid_speed": 79.0,
@@ -14068,8 +14068,8 @@
                                                                 "value2": 1.0,
                                                                 "value3": 1.0
                                                             },
-                                                            "max_hp": 15,
-                                                            "speed_scale": 1.0,
+                                                            "max_hp": 75,
+                                                            "speed_scale": 1.5,
                                                             "size_scale": 1.0,
                                                             "texture_index": 0
                                                         }
@@ -14089,7 +14089,7 @@
                                                                 "value2": 1.0,
                                                                 "value3": 1.0
                                                             },
-                                                            "max_hp": 15,
+                                                            "max_hp": 100,
                                                             "speed_scale": 1.5,
                                                             "size_scale": 1.0,
                                                             "texture_index": 1
@@ -14110,8 +14110,8 @@
                                                                 "value2": 1.0,
                                                                 "value3": 1.0
                                                             },
-                                                            "max_hp": 45,
-                                                            "speed_scale": 1.0,
+                                                            "max_hp": 450,
+                                                            "speed_scale": 1.5,
                                                             "size_scale": 1.5,
                                                             "texture_index": 2
                                                         }
@@ -17389,7 +17389,7 @@
                                                             0.0,
                                                             0.0
                                                         ],
-                                                        "spawn_num_per_second": 0
+                                                        "spawn_num_per_second": 1
                                                     },
                                                     {
                                                         "time": 20.0,
@@ -17399,7 +17399,7 @@
                                                             0.0,
                                                             0.0
                                                         ],
-                                                        "spawn_num_per_second": 0
+                                                        "spawn_num_per_second": 2
                                                     },
                                                     {
                                                         "time": 30.0,
@@ -17409,7 +17409,7 @@
                                                             0.0,
                                                             0.0
                                                         ],
-                                                        "spawn_num_per_second": 0
+                                                        "spawn_num_per_second": 4
                                                     },
                                                     {
                                                         "time": 30.0,
@@ -17419,7 +17419,7 @@
                                                             1.0,
                                                             0.0
                                                         ],
-                                                        "spawn_num_per_second": 0
+                                                        "spawn_num_per_second": 16
                                                     },
                                                     {
                                                         "time": 30.0,
@@ -17429,7 +17429,7 @@
                                                             1.0,
                                                             0.0
                                                         ],
-                                                        "spawn_num_per_second": 0
+                                                        "spawn_num_per_second": 32
                                                     },
                                                     {
                                                         "time": 30.0,
@@ -17439,7 +17439,7 @@
                                                             1.0,
                                                             1.0
                                                         ],
-                                                        "spawn_num_per_second": 0
+                                                        "spawn_num_per_second": 32
                                                     },
                                                     {
                                                         "time": 30.0,
@@ -17449,7 +17449,7 @@
                                                             0.0,
                                                             1.0
                                                         ],
-                                                        "spawn_num_per_second": 0
+                                                        "spawn_num_per_second": 64
                                                     },
                                                     {
                                                         "time": 30.0,
@@ -17459,7 +17459,7 @@
                                                             1.0,
                                                             1.0
                                                         ],
-                                                        "spawn_num_per_second": 0
+                                                        "spawn_num_per_second": 100
                                                     },
                                                     {
                                                         "time": 30.0,
@@ -17469,7 +17469,7 @@
                                                             1.0,
                                                             1.0
                                                         ],
-                                                        "spawn_num_per_second": 0
+                                                        "spawn_num_per_second": 128
                                                     },
                                                     {
                                                         "time": 60.0,
@@ -17479,7 +17479,7 @@
                                                             1.0,
                                                             1.0
                                                         ],
-                                                        "spawn_num_per_second": 0
+                                                        "spawn_num_per_second": 128
                                                     }
                                                 ],
                                                 "m_slime_simulation_component_": {
@@ -25543,7 +25543,7 @@
                                                                                                         }
                                                                                                     },
                                                                                                     "m_base_required_exp_": 3,
-                                                                                                    "m_required_exp_up_rate_": 1.2000000476837159
+                                                                                                    "m_required_exp_up_rate_": 1.100000023841858
                                                                                                 }
                                                                                             }
                                                                                         }
@@ -35395,8 +35395,8 @@
                                                 "m_grid_size_": 50,
                                                 "m_cell_size_": 50.0,
                                                 "m_seed_": 0,
-                                                "m_noise_scale_": 0.05000000074505806,
-                                                "m_max_level_": 4,
+                                                "m_noise_scale_": 0.20000000298023225,
+                                                "m_max_level_": 8,
                                                 "m_material_": {
                                                     "value0": {
                                                         "m_guid_": "316a03d8-b6ad-4268-8151-c9bac083a3aa",

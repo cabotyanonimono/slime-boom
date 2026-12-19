@@ -10,12 +10,10 @@ cbuffer SpawnDistance : register(b2)
     float spawn_distance_max;
 }
 
-// 種類の表の並び順ごとの出現率(SlimeSimulationComponent::SetSpawnRateで設定する)
 StructuredBuffer<float> slime_spawn_rates : register(t1);
 
 RWStructuredBuffer<SlimeData> slimes : register(u0);
 
-// 出現率の重みで種類を抽選する。seedは0〜1。
 int DecideSpawnSlimeType(float seed)
 {
     uint type_count = GetSlimeTypeCount();
