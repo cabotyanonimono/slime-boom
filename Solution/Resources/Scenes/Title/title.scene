@@ -1047,136 +1047,6 @@
                     {
                         "polymorphic_id": 1073741824,
                         "ptr_wrapper": {
-                            "id": 2147483676,
-                            "data": {
-                                "value0": {
-                                    "m_guid_": "c3ec78a1-4443-4e32-9e6d-6153beb3012f",
-                                    "m_name_": "Cube"
-                                },
-                                "m_is_active_self_": true,
-                                "m_components_": [
-                                    {
-                                        "polymorphic_id": 1,
-                                        "ptr_wrapper": {
-                                            "id": 2147483677,
-                                            "data": {
-                                                "value0": {
-                                                    "value0": {
-                                                        "m_guid_": "a8184138-74c1-462b-9d7b-0d00a89c393f",
-                                                        "m_name_": "Transform"
-                                                    },
-                                                    "value1": {
-                                                        "locked_ptr": {
-                                                            "polymorphic_id": 1073741824,
-                                                            "ptr_wrapper": {
-                                                                "id": 28
-                                                            }
-                                                        }
-                                                    }
-                                                },
-                                                "m_local_position_": {
-                                                    "v.x": 9.0,
-                                                    "v.y": -1.0199999809265137,
-                                                    "v.z": -3.6500000953674318
-                                                },
-                                                "m_local_rotation_": {
-                                                    "v.x": -0.7071068286895752,
-                                                    "v.y": 0.0,
-                                                    "v.z": 0.0,
-                                                    "v.w": 0.7071067690849304
-                                                },
-                                                "m_local_scale_": {
-                                                    "v.x": 1000.0,
-                                                    "v.y": 1000.0,
-                                                    "v.z": 1.0
-                                                },
-                                                "m_parent_": {
-                                                    "locked_ptr": {
-                                                        "polymorphic_id": 0
-                                                    }
-                                                },
-                                                "m_children_": []
-                                            }
-                                        }
-                                    },
-                                    {
-                                        "polymorphic_id": 2147483657,
-                                        "polymorphic_name": "engine::MeshRenderer",
-                                        "ptr_wrapper": {
-                                            "id": 2147483678,
-                                            "data": {
-                                                "cereal_class_version": 8,
-                                                "value0": {
-                                                    "cereal_class_version": 3,
-                                                    "value0": {
-                                                        "value0": {
-                                                            "m_guid_": "67b9b279-70e4-44f8-b4e2-0991255efe72",
-                                                            "m_name_": "MeshRenderer"
-                                                        },
-                                                        "value1": {
-                                                            "locked_ptr": {
-                                                                "polymorphic_id": 1073741824,
-                                                                "ptr_wrapper": {
-                                                                    "id": 28
-                                                                }
-                                                            }
-                                                        }
-                                                    },
-                                                    "shared_materials": [
-                                                        {
-                                                            "value0": {
-                                                                "m_guid_": "078edd77-718f-4c47-88c6-7b0b1bd39ebc",
-                                                                "m_type_": 2,
-                                                                "m_stored_reference_": {
-                                                                    "polymorphic_id": 0
-                                                                }
-                                                            }
-                                                        }
-                                                    ],
-                                                    "m_rendering_layer_": {
-                                                        "m_layer_names_": {
-                                                            "value0": "3D",
-                                                            "value1": "UI",
-                                                            "value2": "Enviroment",
-                                                            "value3": "",
-                                                            "value4": "",
-                                                            "value5": "",
-                                                            "value6": "",
-                                                            "value7": "",
-                                                            "value8": "",
-                                                            "value9": "",
-                                                            "value10": "",
-                                                            "value11": "",
-                                                            "value12": "",
-                                                            "value13": "",
-                                                            "value14": "",
-                                                            "value15": ""
-                                                        },
-                                                        "m_masks_": 5
-                                                    }
-                                                },
-                                                "m_shared_mesh_": {
-                                                    "value0": {
-                                                        "m_guid_": "f2ed709f-a96d-4b7c-8d3c-2aee3acaecd8",
-                                                        "m_type_": 2,
-                                                        "m_stored_reference_": {
-                                                            "polymorphic_id": 0
-                                                        }
-                                                    }
-                                                },
-                                                "m_cast_shadow_": true,
-                                                "m_instance_count_": 1,
-                                                "m_enable_calling_": true
-                                            }
-                                        }
-                                    }
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "polymorphic_id": 1073741824,
-                        "ptr_wrapper": {
                             "id": 2147483679,
                             "data": {
                                 "value0": {
@@ -1677,6 +1547,7 @@
                                                                                                 "data": {
                                                                                                     "cereal_class_version": 3,
                                                                                                     "value0": {
+                                                                                                        "cereal_class_version": 3,
                                                                                                         "value0": {
                                                                                                             "value0": {
                                                                                                                 "m_guid_": "c3549c72-17b6-471a-bd9a-bc3cca292afe",
@@ -4242,10 +4113,12 @@
                                         }
                                     },
                                     {
-                                        "polymorphic_id": 9,
+                                        "polymorphic_id": 2147483657,
+                                        "polymorphic_name": "engine::MeshRenderer",
                                         "ptr_wrapper": {
                                             "id": 2147483746,
                                             "data": {
+                                                "cereal_class_version": 8,
                                                 "value0": {
                                                     "value0": {
                                                         "value0": {
@@ -16798,6 +16671,104 @@
                                                         }
                                                     }
                                                 ]
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "polymorphic_id": 1073741824,
+                        "ptr_wrapper": {
+                            "id": 2147483676,
+                            "data": {
+                                "value0": {
+                                    "m_guid_": "c3ec78a1-4443-4e32-9e6d-6153beb3012f",
+                                    "m_name_": "TerrainGrid"
+                                },
+                                "m_is_active_self_": true,
+                                "m_components_": [
+                                    {
+                                        "polymorphic_id": 1,
+                                        "ptr_wrapper": {
+                                            "id": 2147483677,
+                                            "data": {
+                                                "value0": {
+                                                    "value0": {
+                                                        "m_guid_": "a8184138-74c1-462b-9d7b-0d00a89c393f",
+                                                        "m_name_": "Transform"
+                                                    },
+                                                    "value1": {
+                                                        "locked_ptr": {
+                                                            "polymorphic_id": 1073741824,
+                                                            "ptr_wrapper": {
+                                                                "id": 28
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "m_local_position_": {
+                                                    "v.x": 31.65,
+                                                    "v.y": -20.02,
+                                                    "v.z": -105.48
+                                                },
+                                                "m_local_rotation_": {
+                                                    "v.x": 0.0,
+                                                    "v.y": 0.0,
+                                                    "v.z": 0.0,
+                                                    "v.w": 1.0
+                                                },
+                                                "m_local_scale_": {
+                                                    "v.x": 1.0,
+                                                    "v.y": 1.0,
+                                                    "v.z": 1.0
+                                                },
+                                                "m_parent_": {
+                                                    "locked_ptr": {
+                                                        "polymorphic_id": 0
+                                                    }
+                                                },
+                                                "m_children_": []
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "polymorphic_id": 2147483676,
+                                        "polymorphic_name": "SlimeBoom::TerrainGridComponent",
+                                        "ptr_wrapper": {
+                                            "id": 2147483678,
+                                            "data": {
+                                                "cereal_class_version": 2,
+                                                "value0": {
+                                                    "value0": {
+                                                        "m_guid_": "67b9b279-70e4-44f8-b4e2-0991255efe72",
+                                                        "m_name_": "TerrainGridComponent"
+                                                    },
+                                                    "value1": {
+                                                        "locked_ptr": {
+                                                            "polymorphic_id": 1073741824,
+                                                            "ptr_wrapper": {
+                                                                "id": 28
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "m_grid_size_": 50,
+                                                "m_cell_size_": 12.5,
+                                                "m_seed_": 0,
+                                                "m_noise_scale_": 0.20000000298023224,
+                                                "m_max_level_": 8,
+                                                "m_material_": {
+                                                    "value0": {
+                                                        "m_guid_": "316a03d8-b6ad-4268-8151-c9bac083a3aa",
+                                                        "m_type_": 2,
+                                                        "m_stored_reference_": {
+                                                            "polymorphic_id": 0
+                                                        }
+                                                    }
+                                                },
+                                                "m_level_height_": 5.0
                                             }
                                         }
                                     }
