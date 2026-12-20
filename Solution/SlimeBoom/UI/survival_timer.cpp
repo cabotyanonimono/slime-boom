@@ -14,12 +14,15 @@ void SurvivalTimer::OnInspectorGui()
 
 void SurvivalTimer::OnStart()
 {
+    if (m_ui_data_provider_ == nullptr)
+        return;
+
     m_seconds_ = m_ui_data_provider_->GetClearTime();
 }
 
 void SurvivalTimer::OnUpdate()
 {
-    m_seconds_ -= engine::Time::GetDeltaTime();
+    m_seconds_ = std::max(m_seconds_ - engine::Time::GetDeltaTime(), 0.0f);
     
     if (m_text_renderer_ == nullptr)
         return;
