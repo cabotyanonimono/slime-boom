@@ -19220,7 +19220,7 @@
                                                                                             "ptr_wrapper": {
                                                                                                 "id": 2147484059,
                                                                                                 "data": {
-                                                                                                    "cereal_class_version": 6,
+                                                                                                    "cereal_class_version": 7,
                                                                                                     "value0": {
                                                                                                         "value0": {
                                                                                                             "m_guid_": "411e7623-3dd7-4e93-8985-c80e97d8ab1b",
@@ -19274,6 +19274,15 @@
                                                                                                     "m_exp_simulation_": {
                                                                                                         "value0": {
                                                                                                             "m_guid_": "cdadf5f3-72e7-4e9e-97a6-999ea2ecbe90",
+                                                                                                            "m_type_": 2,
+                                                                                                            "m_stored_reference_": {
+                                                                                                                "polymorphic_id": 0
+                                                                                                            }
+                                                                                                        }
+                                                                                                    },
+                                                                                                    "m_game_manager_": {
+                                                                                                        "value0": {
+                                                                                                            "m_guid_": "517039f2-1b8a-45e5-a892-a2fc0cc434a4",
                                                                                                             "m_type_": 2,
                                                                                                             "m_stored_reference_": {
                                                                                                                 "polymorphic_id": 0
@@ -19485,7 +19494,7 @@
                                                                                                             "ptr_wrapper": {
                                                                                                                 "id": 2147484065,
                                                                                                                 "data": {
-                                                                                                                    "cereal_class_version": 1,
+                                                                                                                    "cereal_class_version": 2,
                                                                                                                     "value0": {
                                                                                                                         "value0": {
                                                                                                                             "m_guid_": "e81a99fc-174e-46a8-b1fd-9b0108d2d46d",
@@ -19503,6 +19512,15 @@
                                                                                                                     "m_text_renderer_": {
                                                                                                                         "value0": {
                                                                                                                             "m_guid_": "fcf6b177-1572-4777-8ea1-806b80392d87",
+                                                                                                                            "m_type_": 2,
+                                                                                                                            "m_stored_reference_": {
+                                                                                                                                "polymorphic_id": 0
+                                                                                                                            }
+                                                                                                                        }
+                                                                                                                    },
+                                                                                                                    "m_ui_data_provider_": {
+                                                                                                                        "value0": {
+                                                                                                                            "m_guid_": "411e7623-3dd7-4e93-8985-c80e97d8ab1b",
                                                                                                                             "m_type_": 2,
                                                                                                                             "m_stored_reference_": {
                                                                                                                                 "polymorphic_id": 0

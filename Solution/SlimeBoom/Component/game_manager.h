@@ -38,6 +38,8 @@ public:
     bool IsGameOver() const;
     /// クリアまたはゲームオーバーになったかどうかを返す。
     bool IsGameEnd() const;
+    /// ゲームクリアに必要な時間を返す。
+    float GetClearTime() const;
 
     /// ゲーム開始からの経過時間(秒)を返す。
     float TimeSinceGameStartSec() const;
