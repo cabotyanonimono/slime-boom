@@ -9778,7 +9778,7 @@
                                                                                                                             "knockback": 0.800000011920929
                                                                                                                         },
                                                                                                                         "value2": {
-                                                                                                                            "value": 15.0,
+                                                                                                                            "value": 8.0,
                                                                                                                             "count": 4.0,
                                                                                                                             "arc": 1.0,
                                                                                                                             "size": 6.0,
@@ -14089,7 +14089,7 @@
                                                                 "value2": 1.0,
                                                                 "value3": 1.0
                                                             },
-                                                            "max_hp": 100,
+                                                            "max_hp": 250,
                                                             "speed_scale": 1.5,
                                                             "size_scale": 1.0,
                                                             "texture_index": 1
@@ -14110,7 +14110,7 @@
                                                                 "value2": 1.0,
                                                                 "value3": 1.0
                                                             },
-                                                            "max_hp": 450,
+                                                            "max_hp": 900,
                                                             "speed_scale": 1.5,
                                                             "size_scale": 1.5,
                                                             "texture_index": 2
