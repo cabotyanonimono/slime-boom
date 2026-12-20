@@ -12,6 +12,7 @@ void UiDataProvider::OnInspectorGui()
     engine::Gui::PropertyField("Card Controller", m_card_controller_);
     engine::Gui::PropertyField("Player", m_player_);   
     engine::Gui::PropertyField("Exp Simulation", m_exp_simulation_);
+    engine::Gui::PropertyField("Game Manager", m_game_manager_);   
 }
 
 const PlayerData& UiDataProvider::GetPlayerData() const
@@ -56,6 +57,12 @@ float UiDataProvider::GetAcquisitionRange() const
 {
     const auto exp_simulation = m_exp_simulation_.CastedLock();
     return exp_simulation ? exp_simulation->GetAcquisitionRange() : 0.0f;
+}
+
+float UiDataProvider::GetClearTime() const
+{
+    const auto game_manager = m_game_manager_.CastedLock();
+    return game_manager ? game_manager->GetClearTime() : 0.0f;
 }
 }
 
