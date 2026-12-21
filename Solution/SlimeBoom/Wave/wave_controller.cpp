@@ -69,13 +69,14 @@ void SlimeBoom::WaveController::OnUpdate()
     if (m_current_time_ >= m_wave_data_[m_current_wave_index_].time)
     {
         m_current_time_ -= m_wave_data_[m_current_wave_index_].time;
+        m_current_slime_count_ += m_wave_data_[m_current_wave_index_].spawn_num_per_second * m_wave_data_[m_current_wave_index_].time;
         ++m_current_wave_index_;
         if (m_current_wave_index_ >= m_wave_data_.size())
         {
             return;
         }
 
-        m_slime_simulation_component_->SetCurrentSlimesCount(m_wave_data_[m_current_wave_index_].num_slimes);
+        m_slime_simulation_component_->SetCurrentSlimesCount(m_wave_data_[m_current_wave_index_].num_slimes + m_current_slime_count_);
         m_slime_simulation_component_->SetSpawnRate(m_wave_data_[m_current_wave_index_].spawn_rates);
     }
 }

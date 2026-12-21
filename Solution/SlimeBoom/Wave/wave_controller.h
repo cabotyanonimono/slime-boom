@@ -10,6 +10,7 @@ namespace SlimeBoom
 class WaveController : public engine::Component
 {
     uint32_t m_current_wave_index_ = 0;
+    uint32_t m_current_slime_count_ = 0;
     float m_current_time_ = 0.0f;
     std::vector<WaveData> m_wave_data_;
     engine::AssetPtr<SlimeSimulationComponent> m_slime_simulation_component_;
