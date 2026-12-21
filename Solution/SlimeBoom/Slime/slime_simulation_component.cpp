@@ -29,7 +29,7 @@ void SlimeSimulationComponent::SetCurrentSlimesCount(const int count)
     SyncRendererInstanceCount();
 }
 
-void SlimeSimulationComponent::SyncRendererInstanceCount()
+void SlimeSimulationComponent::SyncRendererInstanceCount() const
 {
     if (m_slime_renderer_ != nullptr)
         m_slime_renderer_->SetInstanceCount(static_cast<uint32_t>(m_current_slime_count_));

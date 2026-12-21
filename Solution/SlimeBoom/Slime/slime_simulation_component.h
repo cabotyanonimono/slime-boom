@@ -43,7 +43,7 @@ class SlimeSimulationComponent : public engine::Component
     std::array<float, SlimeTypes::kMaxCount> m_spawn_rates_{};
 
     /// Slime Rendererが設定されていれば、描画するインスタンスの数を今のスライムの数に合わせる。
-    void SyncRendererInstanceCount();
+    void SyncRendererInstanceCount() const;
     /// 種類の表をGPUのバッファに送り、全シェーダーから slime_type_params として読めるようにする。
     void UploadSlimeTypes();
     /// 出現率をGPUのバッファに送る。
