@@ -102,7 +102,6 @@ void TitleSlimeCrowd::OnInspectorGui()
     engine::Gui::PropertyField("Target", m_target_);
     engine::Gui::PropertyField("Terrain", m_terrain_);
     engine::Gui::PropertyField("Slime Count", m_slime_count_);
-    engine::Gui::PropertyField("Seed", m_seed_);
     engine::Gui::PropertyField("Min Distance", m_min_distance_);
     engine::Gui::PropertyField("Max Distance", m_max_distance_);
     engine::Gui::PropertyField("Spread", m_spread_);

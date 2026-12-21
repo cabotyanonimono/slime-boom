@@ -26,7 +26,6 @@ class TitleSlimeCrowd : public engine::Component
     engine::AssetPtr<TerrainGridComponent> m_terrain_;
 
     int m_slime_count_ = 500;
-    int m_seed_ = 1;
     float m_min_distance_ = 3.0f;
     float m_max_distance_ = 60.0f;
     // 横方向の広がり。カメラから1m離れるごとに、左右へ何mまで並べるか
@@ -64,7 +63,6 @@ public:
             CEREAL_NVP(m_target_),
             CEREAL_NVP(m_terrain_),
             CEREAL_NVP(m_slime_count_),
-            CEREAL_NVP(m_seed_),
             CEREAL_NVP(m_min_distance_),
             CEREAL_NVP(m_max_distance_),
             CEREAL_NVP(m_spread_),
