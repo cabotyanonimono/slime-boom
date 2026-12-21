@@ -22,6 +22,11 @@ bool GameManager::IsGameEnd() const
     return IsGameClear() || IsGameOver();
 }
 
+float GameManager::GetClearTime() const
+{
+    return m_clear_time_;
+}
+
 void GameManager::GameEnd() const
 {
     engine::Input::SetMouseMode(engine::kMouseMode::kNormal);

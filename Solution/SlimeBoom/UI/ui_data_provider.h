@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include "../Component/game_manager.h"
 #include "../Exp/exp_simulation_component.h"
 #include "../Exp/level_up_controller.h"
 #include "../LevelUpScreen/card_controller.h"
@@ -16,6 +17,7 @@ class UiDataProvider final : public engine::Component
     engine::AssetPtr<CardController> m_card_controller_;
     engine::AssetPtr<PlayerComponent> m_player_;
     engine::AssetPtr<ExpSimulationComponent> m_exp_simulation_;
+    engine::AssetPtr<GameManager> m_game_manager_;
 
 public:
     void OnInspectorGui() override;
@@ -36,6 +38,8 @@ public:
     std::shared_ptr<AbilityProcesser> GetAbilityProcesser() const;
     /// 経験値の獲得範囲を返す。
     float GetAcquisitionRange() const;
+    /// ゲームクリアに必要な時間を返す
+    float GetClearTime() const;
 
     template <class Archive>
     void serialize(Archive& ar, const uint32_t version)
@@ -50,7 +54,7 @@ public:
                 CEREAL_NVP(m_level_up_controller_)
             );
         }
-        
+
         if (version >= 3)
         {
             ar(
@@ -78,8 +82,15 @@ public:
                 CEREAL_NVP(m_exp_simulation_)
             );
         }
+
+        if (version >= 7)
+        {
+            ar(
+                CEREAL_NVP(m_game_manager_)
+            );
+        }
     }
 };
 }
 
-CEREAL_CLASS_VERSION(SlimeBoom::UiDataProvider, 6)
+CEREAL_CLASS_VERSION(SlimeBoom::UiDataProvider, 7)
