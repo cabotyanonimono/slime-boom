@@ -7,30 +7,26 @@
 #include "gui.h"
 #include "../Slime/slime_types.h"
 #include "../Utils/gpu_buffer.h"
+#include "../Utils/math_util.h"
+#include "../Utils/random.h"
 #include "Rendering/material.h"
 
 namespace SlimeBoom
 {
 void TitleSlimeCrowd::Place()
 {
-    const auto renderer = m_slime_renderer_.CastedLock();
-    const auto camera = m_camera_.CastedLock();
-    const auto target = m_target_.CastedLock();
-    if (renderer == nullptr || camera == nullptr || target == nullptr)
+    if (m_slime_renderer_ == nullptr || m_camera_ == nullptr || m_target_ == nullptr)
     {
         engine::Logger::Warn<TitleSlimeCrowd>("Slime Renderer, Camera or Target is not set.");
         return;
     }
 
     const auto terrain = m_terrain_.CastedLock();
-    const Vector3 camera_pos = camera->Position();
-    const Vector3 forward = camera->Forward();
-    const Vector3 right = camera->Right();
-    const Vector3 target_pos = target->Position();
+    const Vector3 camera_pos = m_camera_->Position();
+    const Vector3 forward = m_camera_->Forward();
+    const Vector3 right = m_camera_->Right();
+    const Vector3 target_pos = m_target_->Position();
     const auto types = SlimeTypes::CreateDefaultDefinitions();
-
-    std::mt19937 engine(m_seed_);
-    std::uniform_real_distribution dist(0.0f, 1.0f);
 
     m_slimes_.clear();
     m_hops_.clear();
@@ -40,13 +36,13 @@ void TitleSlimeCrowd::Place()
     for (int i = 0; i < max_attempts && std::cmp_less(m_slimes_.size(), m_slime_count_); ++i)
     {
         // 奥ほど横に広いので、奥に多めに置いて密度をそろえる
-        const float distance = std::lerp(m_min_distance_, m_max_distance_, std::pow(dist(engine), 0.7f));
-        const float side_ratio = (dist(engine) * 2.0f - 1.0f) * m_spread_;
+        const float distance = std::lerp(m_min_distance_, m_max_distance_, std::pow(Random(0.0f, 1.0f), 0.7f));
+        const float side_ratio = (Random(0.0f, 1.0f) * 2.0f - 1.0f) * m_spread_;
         // 種類の比率は 青:白:紫 = 7:2:1
-        const float type_seed = dist(engine);
+        const float type_seed = Random(0.0f, 1.0f);
         const int type = type_seed < 0.7f ? 0 : type_seed < 0.9f ? 1 : 2;
-        const float speed = std::lerp(3.0f, 5.0f, dist(engine));
-        const float phase = dist(engine) * DirectX::XM_PI;
+        const float speed = std::lerp(3.0f, 5.0f, Random(0.0f, 1.0f));
+        const float phase = Random(0.0f, 1.0f) * DirectX::XM_PI;
 
         if (distance < m_menu_clear_distance_ && side_ratio > m_menu_clear_side_.x && side_ratio < m_menu_clear_side_.y)
             continue;
@@ -76,7 +72,10 @@ void TitleSlimeCrowd::Place()
         m_hops_.push_back({position.y, speed, phase});
     }
     if (m_slimes_.empty())
+    {
+        m_slime_renderer_->SetInstanceCount(0);
         return;
+    }
 
     std::vector<SlimeTypeParams> params;
     for (const auto& definition : types)
@@ -93,7 +92,7 @@ void TitleSlimeCrowd::Place()
     // スライムはカメラとプレイヤーの間にいると透ける。ここでは透けさせないので、プレイヤーの位置をカメラのすぐ前にする
     engine::Material::SetGlobalVector3("player_pos", camera_pos + forward * 0.01f);
 
-    renderer->SetInstanceCount(static_cast<uint32_t>(m_slimes_.size()));
+    m_slime_renderer_->SetInstanceCount(static_cast<uint32_t>(m_slimes_.size()));
 }
 
 void TitleSlimeCrowd::OnInspectorGui()
@@ -137,6 +136,12 @@ void TitleSlimeCrowd::OnUpdate()
         m_slimes_[i].position.y = hop.ground_y + std::abs(std::sin(m_time_ * hop.speed + hop.phase)) * m_hop_height_;
     }
     m_slime_buffer_.Update(m_slimes_.data(), sizeof(SlimeData) * m_slimes_.size());
+}
+
+void TitleSlimeCrowd::OnDestroy()
+{
+    m_slime_buffer_.Reset();
+    m_slime_type_params_buffer_.Reset();
 }
 }
 

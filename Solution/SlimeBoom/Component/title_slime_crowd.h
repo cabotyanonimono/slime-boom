@@ -10,7 +10,6 @@
 namespace SlimeBoom
 {
 // タイトル画面の背景に、主人公へ押し寄せるスライムの大群を並べるComponent。
-// ゲーム本編のスライムと同じMaterialで描くが、当たり判定やAIは持たず、その場で跳ねるだけ。
 class TitleSlimeCrowd : public engine::Component
 {
     // 並べたスライム1体分の、跳ね方の情報
@@ -53,6 +52,7 @@ public:
     void OnInspectorGui() override;
     /// 地形ができるのを待ってからスライムを並べ、以降は毎フレーム跳ねさせる。
     void OnUpdate() override;
+    void OnDestroy() override;
 
     template <class Archive>
     void serialize(Archive& ar, const uint32_t version)
