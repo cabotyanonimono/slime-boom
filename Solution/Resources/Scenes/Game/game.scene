@@ -24008,7 +24008,7 @@
                                                                                                                         "value0": {
                                                                                                                             "cereal_class_version": 1,
                                                                                                                             "m_card_data_": {
-                                                                                                                                "cereal_class_version": 3,
+                                                                                                                                "cereal_class_version": 4,
                                                                                                                                 "icon": {
                                                                                                                                     "value0": {
                                                                                                                                         "m_guid_": "2c5fa182-dce5-4917-979a-f1af4d45f7e5",
@@ -24039,6 +24039,15 @@
                                                                                                                                 "background": {
                                                                                                                                     "value0": {
                                                                                                                                         "m_guid_": "61d70201-edc1-49e8-b314-c3c2e9c2ce63",
+                                                                                                                                        "m_type_": 2,
+                                                                                                                                        "m_stored_reference_": {
+                                                                                                                                            "polymorphic_id": 0
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                },
+                                                                                                                                "tooltip": {
+                                                                                                                                    "value0": {
+                                                                                                                                        "m_guid_": "aa072660-c429-4de4-97de-a2c5ad087485",
                                                                                                                                         "m_type_": 2,
                                                                                                                                         "m_stored_reference_": {
                                                                                                                                             "polymorphic_id": 0
@@ -24102,6 +24111,15 @@
                                                                                                                                 "background": {
                                                                                                                                     "value0": {
                                                                                                                                         "m_guid_": "61d70201-edc1-49e8-b314-c3c2e9c2ce63",
+                                                                                                                                        "m_type_": 2,
+                                                                                                                                        "m_stored_reference_": {
+                                                                                                                                            "polymorphic_id": 0
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                },
+                                                                                                                                "tooltip": {
+                                                                                                                                    "value0": {
+                                                                                                                                        "m_guid_": "16b9b117-4629-447a-abe6-9065e0ca9cf1",
                                                                                                                                         "m_type_": 2,
                                                                                                                                         "m_stored_reference_": {
                                                                                                                                             "polymorphic_id": 0
@@ -24200,6 +24218,15 @@
                                                                                                                                 "background": {
                                                                                                                                     "value0": {
                                                                                                                                         "m_guid_": "61d70201-edc1-49e8-b314-c3c2e9c2ce63",
+                                                                                                                                        "m_type_": 2,
+                                                                                                                                        "m_stored_reference_": {
+                                                                                                                                            "polymorphic_id": 0
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                },
+                                                                                                                                "tooltip": {
+                                                                                                                                    "value0": {
+                                                                                                                                        "m_guid_": "9a4bd915-6588-490c-89ef-98a5ba52a338",
                                                                                                                                         "m_type_": 2,
                                                                                                                                         "m_stored_reference_": {
                                                                                                                                             "polymorphic_id": 0
@@ -24322,6 +24349,15 @@
                                                                                                                                             "polymorphic_id": 0
                                                                                                                                         }
                                                                                                                                     }
+                                                                                                                                },
+                                                                                                                                "tooltip": {
+                                                                                                                                    "value0": {
+                                                                                                                                        "m_guid_": "e2ac45b4-5c80-4ad0-a16b-7993ebeca65a",
+                                                                                                                                        "m_type_": 2,
+                                                                                                                                        "m_stored_reference_": {
+                                                                                                                                            "polymorphic_id": 0
+                                                                                                                                        }
+                                                                                                                                    }
                                                                                                                                 }
                                                                                                                             }
                                                                                                                         },
@@ -24380,6 +24416,15 @@
                                                                                                                                 "background": {
                                                                                                                                     "value0": {
                                                                                                                                         "m_guid_": "61d70201-edc1-49e8-b314-c3c2e9c2ce63",
+                                                                                                                                        "m_type_": 2,
+                                                                                                                                        "m_stored_reference_": {
+                                                                                                                                            "polymorphic_id": 0
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                },
+                                                                                                                                "tooltip": {
+                                                                                                                                    "value0": {
+                                                                                                                                        "m_guid_": "11721ea6-e0be-4976-b1a9-12cb494f6920",
                                                                                                                                         "m_type_": 2,
                                                                                                                                         "m_stored_reference_": {
                                                                                                                                             "polymorphic_id": 0
@@ -24448,6 +24493,15 @@
                                                                                                                                             "polymorphic_id": 0
                                                                                                                                         }
                                                                                                                                     }
+                                                                                                                                },
+                                                                                                                                "tooltip": {
+                                                                                                                                    "value0": {
+                                                                                                                                        "m_guid_": "cffb0400-7a8e-4fe0-87cd-15a0748ccb17",
+                                                                                                                                        "m_type_": 2,
+                                                                                                                                        "m_stored_reference_": {
+                                                                                                                                            "polymorphic_id": 0
+                                                                                                                                        }
+                                                                                                                                    }
                                                                                                                                 }
                                                                                                                             }
                                                                                                                         },
@@ -24506,6 +24560,15 @@
                                                                                                                                 "background": {
                                                                                                                                     "value0": {
                                                                                                                                         "m_guid_": "61d70201-edc1-49e8-b314-c3c2e9c2ce63",
+                                                                                                                                        "m_type_": 2,
+                                                                                                                                        "m_stored_reference_": {
+                                                                                                                                            "polymorphic_id": 0
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                },
+                                                                                                                                "tooltip": {
+                                                                                                                                    "value0": {
+                                                                                                                                        "m_guid_": "66841e48-bbd5-4cac-b9c9-e6ca4a8623a1",
                                                                                                                                         "m_type_": 2,
                                                                                                                                         "m_stored_reference_": {
                                                                                                                                             "polymorphic_id": 0
@@ -24574,6 +24637,15 @@
                                                                                                                                             "polymorphic_id": 0
                                                                                                                                         }
                                                                                                                                     }
+                                                                                                                                },
+                                                                                                                                "tooltip": {
+                                                                                                                                    "value0": {
+                                                                                                                                        "m_guid_": "585d89e0-c372-4578-817e-aebb49295b06",
+                                                                                                                                        "m_type_": 2,
+                                                                                                                                        "m_stored_reference_": {
+                                                                                                                                            "polymorphic_id": 0
+                                                                                                                                        }
+                                                                                                                                    }
                                                                                                                                 }
                                                                                                                             }
                                                                                                                         },
@@ -24632,6 +24704,15 @@
                                                                                                                                 "background": {
                                                                                                                                     "value0": {
                                                                                                                                         "m_guid_": "61d70201-edc1-49e8-b314-c3c2e9c2ce63",
+                                                                                                                                        "m_type_": 2,
+                                                                                                                                        "m_stored_reference_": {
+                                                                                                                                            "polymorphic_id": 0
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                },
+                                                                                                                                "tooltip": {
+                                                                                                                                    "value0": {
+                                                                                                                                        "m_guid_": "4aefaa92-4f4d-4c7c-aebf-81220cd76040",
                                                                                                                                         "m_type_": 2,
                                                                                                                                         "m_stored_reference_": {
                                                                                                                                             "polymorphic_id": 0
@@ -24700,6 +24781,15 @@
                                                                                                                                             "polymorphic_id": 0
                                                                                                                                         }
                                                                                                                                     }
+                                                                                                                                },
+                                                                                                                                "tooltip": {
+                                                                                                                                    "value0": {
+                                                                                                                                        "m_guid_": "e6e7011b-cd86-4dfb-a07c-bde95de41261",
+                                                                                                                                        "m_type_": 2,
+                                                                                                                                        "m_stored_reference_": {
+                                                                                                                                            "polymorphic_id": 0
+                                                                                                                                        }
+                                                                                                                                    }
                                                                                                                                 }
                                                                                                                             }
                                                                                                                         },
@@ -24763,6 +24853,15 @@
                                                                                                                                             "polymorphic_id": 0
                                                                                                                                         }
                                                                                                                                     }
+                                                                                                                                },
+                                                                                                                                "tooltip": {
+                                                                                                                                    "value0": {
+                                                                                                                                        "m_guid_": "bbb32de7-c741-4e9a-a45f-7e4d2a6a533f",
+                                                                                                                                        "m_type_": 2,
+                                                                                                                                        "m_stored_reference_": {
+                                                                                                                                            "polymorphic_id": 0
+                                                                                                                                        }
+                                                                                                                                    }
                                                                                                                                 }
                                                                                                                             }
                                                                                                                         },
@@ -24821,6 +24920,15 @@
                                                                                                                                 "background": {
                                                                                                                                     "value0": {
                                                                                                                                         "m_guid_": "61d70201-edc1-49e8-b314-c3c2e9c2ce63",
+                                                                                                                                        "m_type_": 2,
+                                                                                                                                        "m_stored_reference_": {
+                                                                                                                                            "polymorphic_id": 0
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                },
+                                                                                                                                "tooltip": {
+                                                                                                                                    "value0": {
+                                                                                                                                        "m_guid_": "d4a5c749-13b0-44ed-bb12-4f842a06ba3a",
                                                                                                                                         "m_type_": 2,
                                                                                                                                         "m_stored_reference_": {
                                                                                                                                             "polymorphic_id": 0
@@ -24906,6 +25014,15 @@
                                                                                                                                             "polymorphic_id": 0
                                                                                                                                         }
                                                                                                                                     }
+                                                                                                                                },
+                                                                                                                                "tooltip": {
+                                                                                                                                    "value0": {
+                                                                                                                                        "m_guid_": "00000000-0000-0000-0000-000000000000",
+                                                                                                                                        "m_type_": 0,
+                                                                                                                                        "m_stored_reference_": {
+                                                                                                                                            "polymorphic_id": 0
+                                                                                                                                        }
+                                                                                                                                    }
                                                                                                                                 }
                                                                                                                             }
                                                                                                                         },
@@ -24974,6 +25091,15 @@
                                                                                                                                     "value0": {
                                                                                                                                         "m_guid_": "61d70201-edc1-49e8-b314-c3c2e9c2ce63",
                                                                                                                                         "m_type_": 2,
+                                                                                                                                        "m_stored_reference_": {
+                                                                                                                                            "polymorphic_id": 0
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                },
+                                                                                                                                "tooltip": {
+                                                                                                                                    "value0": {
+                                                                                                                                        "m_guid_": "00000000-0000-0000-0000-000000000000",
+                                                                                                                                        "m_type_": 0,
                                                                                                                                         "m_stored_reference_": {
                                                                                                                                             "polymorphic_id": 0
                                                                                                                                         }
@@ -25050,6 +25176,15 @@
                                                                                                                                             "polymorphic_id": 0
                                                                                                                                         }
                                                                                                                                     }
+                                                                                                                                },
+                                                                                                                                "tooltip": {
+                                                                                                                                    "value0": {
+                                                                                                                                        "m_guid_": "00000000-0000-0000-0000-000000000000",
+                                                                                                                                        "m_type_": 0,
+                                                                                                                                        "m_stored_reference_": {
+                                                                                                                                            "polymorphic_id": 0
+                                                                                                                                        }
+                                                                                                                                    }
                                                                                                                                 }
                                                                                                                             }
                                                                                                                         },
@@ -25118,6 +25253,15 @@
                                                                                                                                     "value0": {
                                                                                                                                         "m_guid_": "61d70201-edc1-49e8-b314-c3c2e9c2ce63",
                                                                                                                                         "m_type_": 2,
+                                                                                                                                        "m_stored_reference_": {
+                                                                                                                                            "polymorphic_id": 0
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                },
+                                                                                                                                "tooltip": {
+                                                                                                                                    "value0": {
+                                                                                                                                        "m_guid_": "00000000-0000-0000-0000-000000000000",
+                                                                                                                                        "m_type_": 0,
                                                                                                                                         "m_stored_reference_": {
                                                                                                                                             "polymorphic_id": 0
                                                                                                                                         }
@@ -25194,6 +25338,15 @@
                                                                                                                                             "polymorphic_id": 0
                                                                                                                                         }
                                                                                                                                     }
+                                                                                                                                },
+                                                                                                                                "tooltip": {
+                                                                                                                                    "value0": {
+                                                                                                                                        "m_guid_": "00000000-0000-0000-0000-000000000000",
+                                                                                                                                        "m_type_": 0,
+                                                                                                                                        "m_stored_reference_": {
+                                                                                                                                            "polymorphic_id": 0
+                                                                                                                                        }
+                                                                                                                                    }
                                                                                                                                 }
                                                                                                                             }
                                                                                                                         },
@@ -25262,6 +25415,15 @@
                                                                                                                                     "value0": {
                                                                                                                                         "m_guid_": "61d70201-edc1-49e8-b314-c3c2e9c2ce63",
                                                                                                                                         "m_type_": 2,
+                                                                                                                                        "m_stored_reference_": {
+                                                                                                                                            "polymorphic_id": 0
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                },
+                                                                                                                                "tooltip": {
+                                                                                                                                    "value0": {
+                                                                                                                                        "m_guid_": "00000000-0000-0000-0000-000000000000",
+                                                                                                                                        "m_type_": 0,
                                                                                                                                         "m_stored_reference_": {
                                                                                                                                             "polymorphic_id": 0
                                                                                                                                         }
@@ -25338,6 +25500,15 @@
                                                                                                                                             "polymorphic_id": 0
                                                                                                                                         }
                                                                                                                                     }
+                                                                                                                                },
+                                                                                                                                "tooltip": {
+                                                                                                                                    "value0": {
+                                                                                                                                        "m_guid_": "00000000-0000-0000-0000-000000000000",
+                                                                                                                                        "m_type_": 0,
+                                                                                                                                        "m_stored_reference_": {
+                                                                                                                                            "polymorphic_id": 0
+                                                                                                                                        }
+                                                                                                                                    }
                                                                                                                                 }
                                                                                                                             }
                                                                                                                         },
@@ -25406,6 +25577,15 @@
                                                                                                                                     "value0": {
                                                                                                                                         "m_guid_": "61d70201-edc1-49e8-b314-c3c2e9c2ce63",
                                                                                                                                         "m_type_": 2,
+                                                                                                                                        "m_stored_reference_": {
+                                                                                                                                            "polymorphic_id": 0
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                },
+                                                                                                                                "tooltip": {
+                                                                                                                                    "value0": {
+                                                                                                                                        "m_guid_": "00000000-0000-0000-0000-000000000000",
+                                                                                                                                        "m_type_": 0,
                                                                                                                                         "m_stored_reference_": {
                                                                                                                                             "polymorphic_id": 0
                                                                                                                                         }

@@ -4,13 +4,15 @@
 
 namespace SlimeBoom
 {
-// カードの見た目に使うテクスチャ(アイコン・名前・説明・背景)をまとめたデータ。
+// カードの見た目に使うテクスチャ(アイコン・名前・説明・背景・ツールチップ)をまとめたデータ。
 struct CardData : engine::Inspectable
 {
     engine::AssetPtr<engine::Texture2D> icon;
     engine::AssetPtr<engine::Texture2D> name;
     engine::AssetPtr<engine::Texture2D> description;
     engine::AssetPtr<engine::Texture2D> background;
+    // レベルアップ画面のステータス一覧で、アイコンにカーソルを合わせたときに出す画像
+    engine::AssetPtr<engine::Texture2D> tooltip;
 
     void OnInspectorGui() override;
 
@@ -35,8 +37,15 @@ struct CardData : engine::Inspectable
                 CEREAL_NVP(background)
             );
         }
+
+        if (version >= 4)
+        {
+            ar(
+                CEREAL_NVP(tooltip)
+            );
+        }
     }
 };
 }
 
-CEREAL_CLASS_VERSION(SlimeBoom::CardData, 3)
+CEREAL_CLASS_VERSION(SlimeBoom::CardData, 4)
