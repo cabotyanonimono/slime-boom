@@ -14,6 +14,7 @@
 #include "SlimeBoom/Component/clear_scene_controller.h"
 #include "SlimeBoom/Component/game_manager.h"
 #include "SlimeBoom/Component/object_disabler.h"
+#include "SlimeBoom/Component/damage_flash_effect.h"
 #include "SlimeBoom/Component/result_rank.h"
 #include "SlimeBoom/Component/scene_transition_controller.h"
 #include "SlimeBoom/Component/set_null_render_texture_component.h"
@@ -125,6 +126,7 @@ void ComponentRegistry::RegisterComponents()
     ADD_COMPONENT(SlimeExplosionEffectComponent, "Slime");
     ADD_COMPONENT(SlimeExplosionComponent, "Slime");
     ADD_COMPONENT(SetNullRenderTextureComponent, "Camera");
+    ADD_COMPONENT(DamageFlashEffect, "Rendering");
     ADD_COMPONENT(TextureCubeRecreator, "Rendering");
     ADD_COMPONENT(ui::DropDownButton, "UI");
     ADD_COMPONENT(SlimeBoom::ExpSoundEmitter, "Sound");
