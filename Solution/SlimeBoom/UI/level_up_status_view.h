@@ -22,9 +22,13 @@ class LevelUpStatusView final : public engine::Renderer
     std::shared_ptr<engine::FontData> m_font_;
     // アイコンごとのMaterial。_MainTexはMaterialごとに1枚なので、カードの種類ごとに作る
     std::unordered_map<kCardType, std::shared_ptr<engine::Material>> m_icon_materials_;
+    // カーソルを合わせたときに出すツールチップ画像のMaterial
+    std::unordered_map<kCardType, std::shared_ptr<engine::Material>> m_tooltip_materials_;
 
     /// カードの種類のアイコンを描くMaterialを返す。無ければカードのアイコン画像から作る。
     std::shared_ptr<engine::Material> GetIconMaterial(kCardType card_type);
+    /// カードの種類のツールチップ画像を描くMaterialを返す。無ければカードのツールチップ画像から作る。
+    std::shared_ptr<engine::Material> GetTooltipMaterial(kCardType card_type);
     /// 持っているスキルの行を返す。
     std::vector<Row> CollectSkillRows() const;
     /// プレイヤーのステータスの行を返す。
@@ -34,6 +38,10 @@ class LevelUpStatusView final : public engine::Renderer
     Vector2 CanvasSize() const;
     /// アイコンの見えている部分が、Canvas上のcenter(中央が原点、上が+y)にsizeの正方形で出るように描く。
     void DrawIcon(kCardType card_type, Vector2 center, float size);
+    /// ツールチップ画像を、Canvas上のcenterを中心に高さheightで描く。
+    void DrawTooltip(kCardType card_type, Vector2 center, float height);
+    /// マウスの位置をCanvas上の座標(中央が原点、上が+y)で返す。
+    Vector2 MouseCanvasPosition() const;
     /// Canvas上のposition(中央が原点、上が+y)を基準に文字を描く。pivot_xは0で左揃え、0.5で中央揃え。
     void DrawText(const std::string& text, Vector2 position, float height, float pivot_x, const Color& color) const;
 
