@@ -358,6 +358,7 @@
     <ClCompile Include="SlimeBoom\Component\set_null_render_texture_component.cpp" />
     <ClCompile Include="SlimeBoom\Component\texture_cube_recreator.cpp" />
     <ClCompile Include="SlimeBoom\Component\title_scene_controller.cpp" />
+    <ClCompile Include="SlimeBoom\Component\title_slime_crowd.cpp" />
     <ClCompile Include="SlimeBoom\compute_result.cpp" />
     <ClCompile Include="SlimeBoom\compute_result_types.cpp" />
     <ClCompile Include="SlimeBoom\default_scene_creator.cpp" />
@@ -727,6 +728,7 @@
     <ClInclude Include="SlimeBoom\Component\set_null_render_texture_component.h" />
     <ClInclude Include="SlimeBoom\Component\texture_cube_recreator.h" />
     <ClInclude Include="SlimeBoom\Component\title_scene_controller.h" />
+    <ClInclude Include="SlimeBoom\Component\title_slime_crowd.h" />
     <ClInclude Include="SlimeBoom\Component\stage_selection.h" />
     <ClInclude Include="SlimeBoom\compute_result.h" />
     <ClInclude Include="SlimeBoom\compute_result_types.h" />

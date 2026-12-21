@@ -20,6 +20,7 @@
 #include "SlimeBoom/Component/terrain_grid_component.h"
 #include "SlimeBoom/Component/texture_cube_recreator.h"
 #include "SlimeBoom/Component/title_scene_controller.h"
+#include "SlimeBoom/Component/title_slime_crowd.h"
 #include "SlimeBoom/Exp/exp_simulation_component.h"
 #include "SlimeBoom/Exp/exp_sound_emitter.h"
 #include "SlimeBoom/Exp/level_up_controller.h"
@@ -108,6 +109,7 @@ void ComponentRegistry::RegisterComponents()
     ADD_COMPONENT(AvoidEffect, "Player");
     ADD_COMPONENT(SceneTransitionController, "Scene");
     ADD_COMPONENT(TitleSceneController, "Scene");
+    ADD_COMPONENT(TitleSlimeCrowd, "Scene");
     ADD_COMPONENT(PlayerDataComponent, "Player");
     ADD_COMPONENT(AbilityProcesser, "Player");
     ADD_COMPONENT(BushGenerator, "Map");
