@@ -22,6 +22,7 @@
 #include "SlimeBoom/Component/texture_cube_recreator.h"
 #include "SlimeBoom/Component/title_scene_controller.h"
 #include "SlimeBoom/Component/title_slime_crowd.h"
+#include "SlimeBoom/Component/treasure_chest_spawner.h"
 #include "SlimeBoom/Exp/exp_simulation_component.h"
 #include "SlimeBoom/Exp/exp_sound_emitter.h"
 #include "SlimeBoom/Exp/level_up_controller.h"
@@ -119,6 +120,7 @@ void ComponentRegistry::RegisterComponents()
     ADD_COMPONENT(SceneTransitionExecutor, "Scene");
     ADD_COMPONENT(MapSizeComponent, "Map");
     ADD_COMPONENT(TerrainGridComponent, "Map");
+    ADD_COMPONENT(TreasureChestSpawner, "Map");
     ADD_COMPONENT(AvoidCooldownGauge, "UI");
     ADD_COMPONENT(SlimeEliminateChecker, "Slime");
     ADD_COMPONENT(SlimeEliminateSe, "Slime");

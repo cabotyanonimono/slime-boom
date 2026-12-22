@@ -66,6 +66,11 @@ public:
     void OnInspectorGui() override;
     void OnUpdate() override;
 
+    /// 木の配置が終わったかどうかを返す。
+    [[nodiscard]] bool IsGenerated() const { return m_is_generated_; }
+    /// 配置した木の一覧を返す。
+    [[nodiscard]] const std::vector<TreeInstance>& GetInstances() const { return m_instances_; }
+
     template <class Archive>
     void serialize(Archive& ar, const uint32_t version)
     {

@@ -12,16 +12,50 @@ cbuffer TimeReachPlayer : register(b2)
 cbuffer AcquisitionRange : register(b3)
 {
     float acquisition_range;
+    // 宝箱などから経験値を出すときだけ、exp_spawn_countが1フレーム0より大きくなる
+    float3 exp_spawn_position;
+    float exp_spawn_radius;
+    int exp_spawn_count;
 }
+
+// 他のシェーダー(player_attack.computeなど)のMAX_EXP_NUMと合わせること
+#define MAX_EXP_NUM 1024
 
 RWStructuredBuffer<Exp> exps : register(u0);
 RWByteAddressBuffer result : register(u1);
 RWStructuredBuffer<int> exp_count : register(u2);
 
+// 空いているオーブを1つ使って、exp_spawn_positionの周りに出現させる
+void SpawnExp(uint seed)
+{
+    for (int i = 0; i < MAX_EXP_NUM; ++i)
+    {
+        uint original_value;
+        InterlockedCompareExchange(exps[i].is_active, 0, 1, original_value);
+        if (original_value != 0)
+            continue;
+
+        float angle = rand(float2(seed, time)) * PI2;
+        float distance = lerp(0.5f, 1.0f, rand(float2(time, seed))) * exp_spawn_radius;
+        exps[i].pos = exp_spawn_position + float3(cos(angle), 0.0f, sin(angle)) * distance;
+        exps[i].time = 0.0f;
+        return;
+    }
+}
+
 [numthreads(64, 1, 1)]
 void CSMain(uint3 globalID : SV_DispatchThreadID)
 {
     uint index = globalID.x;
+
+    // 出現と移動を同時に行うと書き込みがぶつかるので、出現させるフレームは移動を休む
+    if (exp_spawn_count > 0)
+    {
+        if (index < (uint)exp_spawn_count)
+            SpawnExp(index);
+        return;
+    }
+
     if (exps[index].is_active == true)
     {
         float3 to_player = player_pos - exps[index].pos;
