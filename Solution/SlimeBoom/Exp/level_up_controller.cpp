@@ -37,7 +37,8 @@ void SlimeBoom::LevelUpController::OnUpdate()
 
     // レベルアップ画面の表示中に次のレベルアップが重なると、カードの選択が飛ばされる。
     // 一度に何レベル分もの経験値が入ったときは、画面を閉じてから1レベルずつ上げる
-    if (!GameTime::IsGameStopped() && m_current_level_exp_ >= m_required_exp_)
+    // 倒れたあとも経験値の回収は続くので、死亡演出の途中でレベルアップしないようにHPも確かめる
+    if (!GameTime::IsGameStopped() && m_player_data_->GetHp() > 0.0f && m_current_level_exp_ >= m_required_exp_)
     {
         ++m_current_level_;
         engine::Input::SetMouseMode(engine::kMouseMode::kNormal);
