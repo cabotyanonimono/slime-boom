@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "slash_ability.h"
 
+#include "cancellation_token_source.h"
 #include "engine.h"
 #include "game_object.h"
 #include "ability_data/ability_data_store.h"
@@ -9,7 +10,7 @@ namespace SlimeBoom
 {
 engine::Task SlashAbility::DelaySetAttackDataTask()
 {
-    PlayerAttackData *attack_data = new PlayerAttackData;
+    PlayerAttackData attack_data;
     const auto slash_data = AbilityDataStore::GetAbilityData(kAbilityTypesSlash);
     m_cooldown_ = slash_data.cooldown / (m_player_data_->GetAttackSpeed() *
         m_player_data_->GetAbilityStatus(kAbilityStatusAttackSpeed, kAbilityTypesSlash));
@@ -21,22 +22,18 @@ engine::Task SlashAbility::DelaySetAttackDataTask()
     const auto slash_damage = slash_data.value * m_player_data_->GetAttackPower() *
         m_player_data_->GetAbilityStatus(kAbilityStatusAttackPower, kAbilityTypesSlash);
 
-    attack_data->arc = slash_data.arc;
-    attack_data->angle = slash_angle;
-    attack_data->size = slash_size;
-    attack_data->damage = slash_damage;
-    attack_data->power = slash_data.knockback;
+    attack_data.arc = slash_data.arc;
+    attack_data.angle = slash_angle;
+    attack_data.size = slash_size;
+    attack_data.damage = slash_damage;
+    attack_data.power = slash_data.knockback;
     
     co_await engine::WaitForSeconds(m_attack_delay_time_);
-
-    if (this == nullptr)
-        co_return;
 
     auto transform = m_effekseer_renderer_->GameObject()->Transform();
     transform->SetLocalScale(Vector3(slash_size, slash_size, slash_size));
     
-    m_player_data_presenter_->SetAttackData(*attack_data);
-    delete attack_data;
+    m_player_data_presenter_->SetAttackData(attack_data);
 }
 
 void SlashAbility::Execute(const float delta_time)
@@ -46,7 +43,8 @@ void SlashAbility::Execute(const float delta_time)
                         m_closest_slime_pos_.z);
     
     const auto slash_data = AbilityDataStore::GetAbilityData(kAbilityTypesSlash);
-    engine::Engine::coroutine.Start(DelaySetAttackDataTask());
+    // 待っている間にシーンが破棄されると、破棄済みのthisに触ってしまうので、Detach時に止める
+    engine::Engine::coroutine.Start(DelaySetAttackDataTask(), m_update_attack_cancellation_token_->GetToken());
     m_sword_controller_->Play(m_closest_slime_pos_, slash_data.size * 0.5f);
 
     m_effekseer_renderer_->Play();    
