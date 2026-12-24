@@ -21,11 +21,13 @@ class LevelUpScreenManager final : public engine::Component
     engine::AssetPtr<engine::TextRenderer> m_hp_text_;
     engine::AssetPtr<engine::TextRenderer> m_level_text_;
     engine::AssetPtr<engine::AudioSourceComponent> m_level_up_sound_;
+    // レベルアップ画面の表示中だけ隠す、操作方法のパネル。未設定でも動作する。
+    engine::AssetPtr<engine::GameObject> m_controls_panel_;
     std::array<engine::AssetPtr<ui::UIButton>, CardController::kCardCount> m_buttons_;
 
-    /// レベルアップ音を鳴らし、マウスを解放してカードを抽選し、TimeScaleを0にしてレベルアップのUIを表示する。HUDのテキストは透明にして隠す。
+    /// レベルアップ音を鳴らし、マウスを解放してカードを抽選し、TimeScaleを0にしてレベルアップのUIを表示する。HUDのテキストは透明にして隠し、操作方法のパネルも隠す。
     engine::Task ScreenStart() const;
-    /// 1フレーム待ってからマウスをロックし、TimeScaleを戻してUIを閉じる。HUDのテキストも表示に戻す。
+    /// 1フレーム待ってからマウスをロックし、TimeScaleを戻してUIを閉じる。HUDのテキストと操作方法のパネルも表示に戻す。
     engine::Task ScreenEnd() const;
 
     ///ボタンを指定の時間待ってからEnable状態にする。
@@ -75,8 +77,15 @@ public:
                 CEREAL_NVP(m_level_up_sound_)
             );
         }
+
+        if (version >= 6)
+        {
+            ar(
+                CEREAL_NVP(m_controls_panel_)
+            );
+        }
     }
 };
 }
 
-CEREAL_CLASS_VERSION(SlimeBoom::LevelUpScreenManager, 5)
+CEREAL_CLASS_VERSION(SlimeBoom::LevelUpScreenManager, 6)

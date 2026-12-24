@@ -17,6 +17,9 @@ engine::Task SlimeBoom::LevelUpScreenManager::ScreenStart() const
     m_timer_text_->color.w = 0.0f;
     m_hp_text_->color.w = 0.0f;
     m_level_text_->color.w = 0.0f;
+    // STATUS欄の後ろに重なって見えるので隠す
+    if (const auto panel = m_controls_panel_.CastedLock())
+        panel->SetActive(false);
 
     engine::Time::Get()->TimeScale(0.0f);
     
@@ -38,6 +41,8 @@ engine::Task SlimeBoom::LevelUpScreenManager::ScreenEnd() const
     m_timer_text_->color.w = 1.0f;
     m_hp_text_->color.w = 1.0f;
     m_level_text_->color.w = 1.0f;
+    if (const auto panel = m_controls_panel_.CastedLock())
+        panel->SetActive(true);
 
     co_return;
 }
@@ -61,6 +66,7 @@ void SlimeBoom::LevelUpScreenManager::OnInspectorGui()
     engine::Gui::PropertyField("Hp Text", m_hp_text_);
     engine::Gui::PropertyField("Level Text", m_level_text_);
     engine::Gui::PropertyField("Level Up Sound", m_level_up_sound_);
+    engine::Gui::PropertyField("Controls Panel", m_controls_panel_);
 
     if (ImGui::CollapsingHeader("Level Card Button"))
     {

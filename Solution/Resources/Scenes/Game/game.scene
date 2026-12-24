@@ -23777,7 +23777,7 @@
                                                                                             "ptr_wrapper": {
                                                                                                 "id": 2147484170,
                                                                                                 "data": {
-                                                                                                    "cereal_class_version": 5,
+                                                                                                    "cereal_class_version": 6,
                                                                                                     "value0": {
                                                                                                         "value0": {
                                                                                                             "m_guid_": "08702f32-a1c2-460c-bce3-61bf543523dc",
@@ -23879,6 +23879,15 @@
                                                                                                     "m_level_up_sound_": {
                                                                                                         "value0": {
                                                                                                             "m_guid_": "dbed11d0-7d07-4c3c-8b68-f087f40f3236",
+                                                                                                            "m_type_": 2,
+                                                                                                            "m_stored_reference_": {
+                                                                                                                "polymorphic_id": 0
+                                                                                                            }
+                                                                                                        }
+                                                                                                    },
+                                                                                                    "m_controls_panel_": {
+                                                                                                        "value0": {
+                                                                                                            "m_guid_": "eb7332c1-d434-4a53-91e3-e8cb48a20727",
                                                                                                             "m_type_": 2,
                                                                                                             "m_stored_reference_": {
                                                                                                                 "polymorphic_id": 0
