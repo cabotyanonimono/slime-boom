@@ -32887,6 +32887,111 @@
                                                                 ]
                                                             }
                                                         }
+                                                    },
+                                                    {
+                                                        "polymorphic_id": 1073741824,
+                                                        "ptr_wrapper": {
+                                                            "id": 2147484454,
+                                                            "data": {
+                                                                "value0": {
+                                                                    "value0": {
+                                                                        "m_guid_": "2d641c6a-931d-45c9-92ed-e17e41e826bf",
+                                                                        "m_name_": "Transform"
+                                                                    },
+                                                                    "value1": {
+                                                                        "locked_ptr": {
+                                                                            "polymorphic_id": 1073741824,
+                                                                            "ptr_wrapper": {
+                                                                                "id": 2147484455,
+                                                                                "data": {
+                                                                                    "value0": {
+                                                                                        "m_guid_": "e74b9bcd-173b-497f-a581-c48eb16e51ca",
+                                                                                        "m_name_": "DamageFlash"
+                                                                                    },
+                                                                                    "m_is_active_self_": true,
+                                                                                    "m_components_": [
+                                                                                        {
+                                                                                            "polymorphic_id": 1,
+                                                                                            "ptr_wrapper": {
+                                                                                                "id": 806
+                                                                                            }
+                                                                                        },
+                                                                                        {
+                                                                                            "polymorphic_id": 2147483746,
+                                                                                            "polymorphic_name": "SlimeBoom::DamageFlashEffect",
+                                                                                            "ptr_wrapper": {
+                                                                                                "id": 2147484456,
+                                                                                                "data": {
+                                                                                                    "cereal_class_version": 1,
+                                                                                                    "value0": {
+                                                                                                        "value0": {
+                                                                                                            "m_guid_": "8f3e7d19-f355-4ac8-bb26-a7d5e0cb6199",
+                                                                                                            "m_name_": "DamageFlashEffect"
+                                                                                                        },
+                                                                                                        "value1": {
+                                                                                                            "locked_ptr": {
+                                                                                                                "polymorphic_id": 1073741824,
+                                                                                                                "ptr_wrapper": {
+                                                                                                                    "id": 807
+                                                                                                                }
+                                                                                                            }
+                                                                                                        }
+                                                                                                    },
+                                                                                                    "m_player_": {
+                                                                                                        "value0": {
+                                                                                                            "m_guid_": "2a605e9e-18a7-493c-8096-07c3486469c0",
+                                                                                                            "m_type_": 2,
+                                                                                                            "m_stored_reference_": {
+                                                                                                                "polymorphic_id": 0
+                                                                                                            }
+                                                                                                        }
+                                                                                                    },
+                                                                                                    "m_max_intensity_": 0.7,
+                                                                                                    "m_hit_intensity_": 0.6,
+                                                                                                    "m_fade_time_": 0.5,
+                                                                                                    "m_vignette_radius_": 0.4,
+                                                                                                    "m_color_": {
+                                                                                                        "value0": 0.85,
+                                                                                                        "value1": 0.02,
+                                                                                                        "value2": 0.02,
+                                                                                                        "value3": 1.0
+                                                                                                    }
+                                                                                                }
+                                                                                            }
+                                                                                        }
+                                                                                    ]
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                },
+                                                                "m_local_position_": {
+                                                                    "v.x": 0.0,
+                                                                    "v.y": 0.0,
+                                                                    "v.z": 0.0
+                                                                },
+                                                                "m_local_rotation_": {
+                                                                    "v.x": 0.0,
+                                                                    "v.y": 0.0,
+                                                                    "v.z": 0.0,
+                                                                    "v.w": 1.0
+                                                                },
+                                                                "m_local_scale_": {
+                                                                    "v.x": 1.0,
+                                                                    "v.y": 1.0,
+                                                                    "v.z": 1.0
+                                                                },
+                                                                "m_parent_": {
+                                                                    "locked_ptr": {
+                                                                        "polymorphic_id": 1073741824,
+                                                                        "ptr_wrapper": {
+                                                                            "id": 655
+                                                                        }
+                                                                    }
+                                                                },
+                                                                "m_children_": []
+                                                            }
+                                                        }
                                                     }
                                                 ]
                                             }
@@ -37095,6 +37200,12 @@
                         "polymorphic_id": 1073741824,
                         "ptr_wrapper": {
                             "id": 639
+                        }
+                    },
+                    {
+                        "polymorphic_id": 1073741824,
+                        "ptr_wrapper": {
+                            "id": 807
                         }
                     }
                 ]

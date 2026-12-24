@@ -113,13 +113,18 @@ void PlayerComponent::TakeDamage(const float damage)
     if (random < m_player_data_->GetAvoidPercent())
         return;
     
-    auto current_hp = m_player_data_->GetHp();
+    const auto previous_hp = m_player_data_->GetHp();
+    auto current_hp = previous_hp;
      current_hp -= damage;
 
     if (current_hp <= 0.0f)
         current_hp = 0.0f;
     
     m_player_data_->SetHp(current_hp);
+
+    // ダメージが0のフレームでも呼ばれるので、HPが減ったときだけ通知する
+    if (current_hp < previous_hp)
+        m_on_take_damage_.Invoke(previous_hp - current_hp);
 
     if (IsDead())
         Dead();
@@ -254,6 +259,16 @@ size_t PlayerComponent::AddOnDeadEvent(const std::function<void()>& callback)
 void PlayerComponent::RemoveOnDeadEvent(const size_t token)
 {
     m_on_dead_.RemoveListener(token);
+}
+
+size_t PlayerComponent::AddOnTakeDamageEvent(const std::function<void(float)>& callback)
+{
+    return m_on_take_damage_.AddListener(callback);
+}
+
+void PlayerComponent::RemoveOnTakeDamageEvent(const size_t token)
+{
+    m_on_take_damage_.RemoveListener(token);
 }
 
 float PlayerComponent::GetAvoidCooldown() const

@@ -53,6 +53,7 @@ class PlayerComponent final : public engine::Component
 
     engine::Event<> m_on_dead_;
     engine::Event<> m_on_avoid_;
+    engine::Event<float> m_on_take_damage_;
 
     /// 入力と回避の状態から、ステートマシンのパラメーター(Move/Avoid/Dead)と無敵状態を更新する。
     void UpdateParameter();
@@ -88,6 +89,14 @@ public:
     /// 死亡時のコールバックを解除する。
     /// @param token AddOnDeadEventで受け取ったトークン
     void RemoveOnDeadEvent(size_t token);
+    /// ダメージを受けてHPが減ったときに呼ばれるコールバックを登録する。無敵や回避で防いだときは呼ばれない。
+    /// スライムに触れ続けている間は、何度も続けて呼ばれる。
+    /// @param callback 実際に減ったHPの量を引数に呼ばれる
+    /// @return RemoveOnTakeDamageEventに渡すトークン
+    size_t AddOnTakeDamageEvent(const std::function<void(float)>& callback);
+    /// 被ダメージ時のコールバックを解除する。
+    /// @param token AddOnTakeDamageEventで受け取ったトークン
+    void RemoveOnTakeDamageEvent(size_t token);
 
     /// 回避のクールダウン時間(秒)を返す。
     float GetAvoidCooldown() const;

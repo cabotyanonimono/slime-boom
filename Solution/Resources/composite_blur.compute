@@ -10,6 +10,32 @@ cbuffer TextureSize : register(b2)
     float2 texture_size;
 }
 
+// 被ダメージ時に画面の縁を赤くする。値はDamageFlashEffectがMaterial::SetGlobal〜で渡す。
+// 渡されていない間はdamage_flash_intensityが0で、何もしない。
+cbuffer DamageFlash : register(b3)
+{
+    float4 damage_flash_color;      // 赤の色
+    float damage_flash_intensity;   // 赤みの強さ(0..1)
+    float damage_flash_radius;      // 赤くならない画面中央の範囲(0..1)
+}
+
+// 画面の縁ほど強く、damage_flash_colorを重ねる。
+float3 ApplyDamageFlash(float3 color, float2 uv)
+{
+    if (damage_flash_intensity <= 0.0f)
+        return color;
+
+    // 画面の中央から縁までを0..1にした距離。縦横比に関係なく、四隅が一番濃くなる
+    const float2 centered = (uv - 0.5f) * 2.0f;
+    const float edge = saturate(length(centered) * 0.7071f);
+    float vignette = smoothstep(damage_flash_radius, 1.0f, edge);
+    vignette *= vignette;
+
+    // 縁は強く、画面全体にもごくうっすら赤みをかける
+    const float amount = damage_flash_intensity * saturate(vignette + 0.05f);
+    return lerp(color, damage_flash_color.rgb, amount);
+}
+
 float3 ACESFilm(float3 x)
 {
     float a = 2.51f;
@@ -42,6 +68,7 @@ void CSMain(uint3 globalID : SV_DispatchThreadID)
     float3 final_color = main_color + (blur_color * 1.5f);
 
 	final_color = ACESFilm(final_color);
+    final_color = ApplyDamageFlash(final_color, uv);
 
     output_texture[pos] = float4(final_color, 1.0f);
 }
