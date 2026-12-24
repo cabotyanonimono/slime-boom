@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include "scene_transition_controller.h"
 #include "stage_selection.h"
+#include "../Settings/settings_view.h"
 #include "../UI/ui_button.h"
 #include "Audio/audio_source_component.h"
 #include "Components/component.h"
@@ -9,6 +10,7 @@
 namespace SlimeBoom
 {
 // タイトルシーンを制御するComponent。プレイボタンでステージ選択メニューを開き、ステージのボタンでゲームシーンへ遷移する。
+// 設定ボタンで設定画面を開く。
 class TitleSceneController : public engine::Component
 {
     engine::AssetPtr<SceneTransitionController> m_scene_transition_controller_;
@@ -20,9 +22,17 @@ class TitleSceneController : public engine::Component
     engine::AssetPtr<ui::UIButton> m_back_button_;
     engine::AssetPtr<engine::Image> m_stage_menu_background_;
     engine::AssetPtr<engine::Image> m_title_logo_;
+    engine::AssetPtr<ui::UIButton> m_settings_button_;
+    engine::AssetPtr<SettingsView> m_settings_view_;
 
-    /// ステージ選択メニューの表示を切り替える。表示中はプレイ・終了ボタンとタイトルロゴを隠し、ステージ・戻るボタンと背景を表示する。
+    /// メニュー(ステージ選択または設定)の表示を切り替える。表示中はプレイ・終了・設定ボタンとタイトルロゴを隠し、戻るボタンと背景を表示する。
+    void ShowMenu(bool show) const;
+    /// ステージ選択メニューの表示を切り替える。
     void ShowStageMenu(bool show) const;
+    /// 設定画面の表示を切り替える。
+    void ShowSettings(bool show) const;
+    /// 開いているメニューを閉じて、タイトルに戻る。
+    void CloseMenu() const;
     /// ステージを記録してゲームシーンへ遷移する。
     void SelectStage(kStage stage) const;
 
@@ -59,8 +69,16 @@ public:
                 CEREAL_NVP(m_title_logo_)
             );
         }
+
+        if (version >= 4)
+        {
+            ar(
+                CEREAL_NVP(m_settings_button_),
+                CEREAL_NVP(m_settings_view_)
+            );
+        }
     }
 };
 }
 
-CEREAL_CLASS_VERSION(SlimeBoom::TitleSceneController, 3)
+CEREAL_CLASS_VERSION(SlimeBoom::TitleSceneController, 4)
