@@ -35963,8 +35963,8 @@
                                                         }
                                                     }
                                                 },
-                                                "m_chest_count_": 80,
-                                                "m_min_spacing_": 100.0,
+                                                "m_chest_count_": 160,
+                                                "m_min_spacing_": 50.0,
                                                 "m_edge_margin_": 30.0,
                                                 "m_clear_radius_": 25.0,
                                                 "m_scale_": 4.0,

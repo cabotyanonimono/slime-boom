@@ -28,7 +28,7 @@ struct TreasureChestInstance
 static_assert(sizeof(TreasureChestInstance) == 32, "TreasureChestInstance must match ChestInstance in treasure_chest.hlsl");
 
 // マップ上に宝箱をランダム配置し、近くでEキーを押すと開くようにするComponent。
-// 開けると「HP回復」「経験値の放出」「マップ全体の経験値の回収」が発動する。
+// 開けると「経験値の放出」「マップ全体の経験値の回収」「HP回復」のどれか1つが同じ確率で発動し、出たものを画面に表示する。
 // 1個ずつ描画するとGPUの描画枠があふれるので、全部の本体とフタをそれぞれ1回のインスタンシングで描く。
 class TreasureChestSpawner : public engine::Component
 {
@@ -39,6 +39,16 @@ class TreasureChestSpawner : public engine::Component
         bool is_opened = false;
         // 開き始めてからの時間(秒)
         float open_time = 0.0f;
+    };
+
+    // 宝箱から出るもの
+    enum class Reward
+    {
+        kExp,
+        kCollectAll,
+        // 回復できないときに抽選から外すので、最後に置くこと
+        kHeal,
+        kCount
     };
 
     // 本体とフタの描画に使うもの
@@ -83,6 +93,11 @@ class TreasureChestSpawner : public engine::Component
     Part m_lid_;
     CRS::Buffer m_instance_buffer_;
 
+    // 最後に開けた宝箱から出たものの表示と、表示を始めてからの時間(秒)
+    std::string m_reward_text_;
+    Color m_reward_color_;
+    float m_reward_time_ = 0.0f;
+
     /// 位置(x, z)に宝箱を置ける場合、heightに地表の高さを入れてtrueを返す。
     bool TryGetPlacementHeight(float x, float z, float& height) const;
     /// 宝箱の位置を決めて、当たり判定を作る。
@@ -93,9 +108,13 @@ class TreasureChestSpawner : public engine::Component
     void SubmitPart(Part& part, const engine::AssetPtr<engine::Mesh>& mesh) const;
     /// Eキーで開けられる、プレイヤーに一番近い宝箱を返す。なければnullptr。
     Chest* FindInteractable();
-    /// 宝箱を開け始め、HP回復と経験値の放出・回収を発動する。
-    void Open(Chest& chest) const;
+    /// 宝箱を開け始め、ランダムに選んだ1つの効果を発動する。回復できないときは、回復は選ばれない。
+    void Open(Chest& chest);
+    /// ワールド座標の位置に重ねて、画面に文字を描く。
+    void DrawWorldText(const Vector3& position, const std::string& text, const Color& color, float scale) const;
     void DrawPrompt(const Chest& chest) const;
+    /// 宝箱から出たものを、プレイヤーの頭上に一定時間表示する。
+    void DrawReward() const;
     /// 宝箱の位置とフタの角度をGPUへ送り、描画に登録する。
     void SubmitRenderers();
     void RemoveRenderers();

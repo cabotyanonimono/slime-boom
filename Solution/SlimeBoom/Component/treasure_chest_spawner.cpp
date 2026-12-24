@@ -22,6 +22,12 @@ constexpr auto kCollidersName = "TreasureChestColliders";
 constexpr auto kPromptText = "[E] OPEN";
 constexpr float kPromptScale = 0.5f;
 
+// 出たものの表示。プレイヤーの頭上から、時間とともに上がって消える
+constexpr float kRewardDuration = 2.0f;
+constexpr float kRewardScale = 0.8f;
+constexpr float kRewardHeight = 8.0f;
+constexpr float kRewardRise = 1.5f;
+
 // モデル(スケール1)の寸法。Resources/TreasureChest/treasure_chest.fbx と合わせること
 const Vector3 kColliderExtents(0.53f, 0.43f, 0.38f);
 constexpr float kPromptHeight = 1.15f;
@@ -196,37 +202,78 @@ TreasureChestSpawner::Chest* TreasureChestSpawner::FindInteractable()
     return nearest;
 }
 
-void TreasureChestSpawner::Open(Chest& chest) const
+void TreasureChestSpawner::Open(Chest& chest)
 {
     chest.is_opened = true;
     SoundManagerComponent::Play(kSoundTypes::kGetExpMany);
 
+    const float hp = m_player_data_->GetHp();
     const float max_hp = m_player_data_->GetMaxHp();
-    m_player_data_->SetHp(std::min(m_player_data_->GetHp() + max_hp * m_heal_ratio_, max_hp));
+    const float healed_hp = std::min(hp + max_hp * m_heal_ratio_, max_hp);
+    const auto heal_amount = std::lround(healed_hp - hp);
+    // HPが満タンなどで回復できないときは、回復を抽選から外す
+    const Reward reward_end = heal_amount > 0 ? Reward::kCount : Reward::kHeal;
 
-    m_exp_simulation_->SpawnExp(chest.position, kExpSpawnRadius, m_exp_count_);
-    // 出てきた経験値が見えるように、フタが開き切ってから回収を始める
-    m_exp_simulation_->CollectAll(kOpenDuration, m_collect_duration_);
+    m_reward_time_ = 0.0f;
+    switch (static_cast<Reward>(Random(0, static_cast<int>(reward_end) - 1)))
+    {
+    case Reward::kExp:
+        m_exp_simulation_->SpawnExp(chest.position, kExpSpawnRadius, m_exp_count_);
+        m_reward_text_ = "EXP +" + std::to_string(m_exp_count_);
+        m_reward_color_ = Color(0.4f, 0.95f, 1.0f, 1.0f);
+        break;
+    case Reward::kCollectAll:
+        // フタが開き切ってから回収を始める
+        m_exp_simulation_->CollectAll(kOpenDuration, m_collect_duration_);
+        m_reward_text_ = "COLLECT ALL EXP";
+        m_reward_color_ = Color(1.0f, 0.85f, 0.3f, 1.0f);
+        break;
+    default:
+        m_player_data_->SetHp(healed_hp);
+        m_reward_text_ = "HP +" + std::to_string(heal_amount);
+        m_reward_color_ = Color(0.45f, 1.0f, 0.45f, 1.0f);
+        break;
+    }
 }
 
-void TreasureChestSpawner::DrawPrompt(const Chest& chest) const
+void TreasureChestSpawner::DrawWorldText(const Vector3& position, const std::string& text, const Color& color,
+                                         const float scale) const
 {
     const auto camera = engine::CameraComponent::Main();
     const auto font = m_font_.CastedLock();
     if (camera == nullptr || font == nullptr)
         return;
 
-    const Vector3 position = chest.position + Vector3(0.0f, kPromptHeight * m_scale_, 0.0f);
     const auto camera_transform = camera->GameObject()->Transform();
     if ((position - camera_transform->Position()).Dot(camera_transform->Forward()) <= 0.0f)
         return;
 
     const Vector2 screen_pos = camera->WorldPosToScreenPos(position);
-    const Vector2 origin = font->MeasureString(kPromptText) * 0.5f;
+    const Vector2 origin = font->MeasureString(text) * 0.5f;
     // 地面や空に重なっても読めるように、影を付ける
-    engine::CrsBridge::AddUiText(font, screen_pos + Vector2(2.0f, 2.0f), kPromptText, Color(0, 0, 0, 1), origin,
-                                 kPromptScale);
-    engine::CrsBridge::AddUiText(font, screen_pos, kPromptText, Color(1.0f, 0.9f, 0.4f, 1.0f), origin, kPromptScale);
+    engine::CrsBridge::AddUiText(font, screen_pos + Vector2(2.0f, 2.0f), text, Color(0, 0, 0, color.w), origin, scale);
+    engine::CrsBridge::AddUiText(font, screen_pos, text, color, origin, scale);
+}
+
+void TreasureChestSpawner::DrawPrompt(const Chest& chest) const
+{
+    DrawWorldText(chest.position + Vector3(0.0f, kPromptHeight * m_scale_, 0.0f), kPromptText,
+                  Color(1.0f, 0.9f, 0.4f, 1.0f), kPromptScale);
+}
+
+void TreasureChestSpawner::DrawReward() const
+{
+    const auto player = m_player_transform_.CastedLock();
+    if (player == nullptr || m_reward_text_.empty() || m_reward_time_ >= kRewardDuration)
+        return;
+
+    // 宝箱に背を向けて開けても見えるように、プレイヤーの頭上に出す
+    const float ratio = m_reward_time_ / kRewardDuration;
+    const float height = kRewardHeight + kRewardRise * ratio;
+    Color color = m_reward_color_;
+    // 後半で薄くして消す
+    color.w = std::min((1.0f - ratio) * 2.0f, 1.0f);
+    DrawWorldText(player->Position() + Vector3(0.0f, height, 0.0f), m_reward_text_, color, kRewardScale);
 }
 
 void TreasureChestSpawner::SubmitPart(Part& part, const engine::AssetPtr<engine::Mesh>& mesh) const
@@ -320,6 +367,9 @@ void TreasureChestSpawner::OnUpdate()
             else
                 DrawPrompt(*chest);
         }
+
+        DrawReward();
+        m_reward_time_ += engine::Time::GetDeltaTime();
     }
 
     SubmitRenderers();
