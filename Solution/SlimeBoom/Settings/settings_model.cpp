@@ -30,6 +30,14 @@ SIZE WindowedOuterSize(const int width, const int height)
     AdjustWindowRect(&rect, kWindowedStyle, false);
     return {rect.right - rect.left, rect.bottom - rect.top};
 }
+
+/// 整数を読み込む。キーが無い、またはintで表せない値(小数や大きすぎる数)のときは、default_valueを返す。
+int ReadInt(const rapidjson::Document& document, const char* key, const int default_value)
+{
+    // PersistentDataStore::GetIntは、小数だと例外を投げるので使わない
+    const auto it = document.FindMember(key);
+    return it != document.MemberEnd() && it->value.IsInt() ? it->value.GetInt() : default_value;
+}
 }
 
 namespace SlimeBoom
@@ -49,10 +57,10 @@ SettingsModel SettingsModel::Load()
         return model;
 
     const engine::PersistentDataStore store(&document, &document);
-    model.volume = std::clamp(store.GetInt(kVolumeKey, model.volume), 0, kMaxVolume);
+    model.volume = std::clamp(ReadInt(document, kVolumeKey, model.volume), 0, kMaxVolume);
 
     const ScreenSize saved_size = {
-        store.GetInt(kScreenWidthKey), store.GetInt(kScreenHeightKey), store.GetBool(kFullscreenKey, true)
+        ReadInt(document, kScreenWidthKey, 0), ReadInt(document, kScreenHeightKey, 0), store.GetBool(kFullscreenKey, true)
     };
     // モニターが変わって選べなくなったサイズは、既定の全画面に戻す
     const auto sizes = AvailableScreenSizes();
@@ -63,9 +71,6 @@ SettingsModel SettingsModel::Load()
 
 void SettingsModel::ApplySaved()
 {
-    if (!std::filesystem::exists(kSettingsPath))
-        return;
-
     const auto model = Load();
     model.ApplyVolume();
     model.ApplyScreenSize();

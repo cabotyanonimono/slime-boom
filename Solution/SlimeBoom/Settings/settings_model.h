@@ -23,7 +23,7 @@ struct SettingsModel
 
     /// 保存された設定を読み込む。ファイルが無い、または壊れている項目は既定値になる。
     static SettingsModel Load();
-    /// 保存された設定があれば読み込んで適用する。起動時に1度だけ呼ぶ。
+    /// 保存された設定を読み込んで適用する。ファイルが無いときは、既定値を適用する。起動時に1度だけ呼ぶ。
     static void ApplySaved();
     /// 今のモニターで選べる画面サイズを、小さい順に返す。最後は必ず全画面になる。
     static std::vector<ScreenSize> AvailableScreenSizes();
