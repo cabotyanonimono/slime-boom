@@ -62,7 +62,7 @@ void SlimeBoom::WaveController::OnUpdate()
     {
         const auto current_wave_data = m_wave_data_[m_current_wave_index_];
         m_slime_simulation_component_->SetCurrentSlimesCount(
-            current_wave_data.num_slimes + current_wave_data.spawn_num_per_second * m_current_time_);
+            current_wave_data.num_slimes + current_wave_data.spawn_num_per_second * m_current_time_ + m_current_slime_count_);
     }
 
     m_current_time_ += dt;
