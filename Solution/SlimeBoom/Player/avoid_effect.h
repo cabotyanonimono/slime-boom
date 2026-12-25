@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include "cancellation_token_source.h"
 #include "player_component.h"
 #include "Asset/asset_ptr.h"
 #include "Components/component.h"
@@ -18,6 +19,8 @@ class AvoidEffect : public engine::Component
     engine::AssetPtr<PlayerDataComponent> m_player_data_;
     engine::AssetPtr<engine::CameraComponent> m_camera_component_;
 
+    CancellationTokenSource m_fov_effect_token_;
+
     /// FOVを通常値から回避用の値まで変化させ、回避時間の間維持したあと、通常値へ戻すコルーチン。
     engine::Task FovEffect();
 
@@ -25,6 +28,8 @@ public:
     void OnInspectorGui() override;
     /// プレイヤーの回避イベントで、FOVの演出を開始するよう登録する。
     void OnStart() override;
+    /// 実行中のFOVの演出をキャンセルする。
+    void OnDestroy() override;
 
     template <class Archive>
     void serialize(Archive& ar, const uint32_t version)
