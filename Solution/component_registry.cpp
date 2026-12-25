@@ -30,6 +30,8 @@
 #include "SlimeBoom/PauseScreen/pause_screen_manager.h"
 #include "SlimeBoom/Player/avoid_effect.h"
 #include "SlimeBoom/Player/player_aura_controller.h"
+#include "SlimeBoom/Settings/settings_presenter.h"
+#include "SlimeBoom/Settings/settings_view.h"
 #include "SlimeBoom/Slime/slime_simulation_component.h"
 #include "SlimeBoom/Player/player_data_presenter.h"
 #include "SlimeBoom/Player/player_sword_controller.h"
@@ -112,6 +114,8 @@ void ComponentRegistry::RegisterComponents()
     ADD_COMPONENT(SceneTransitionController, "Scene");
     ADD_COMPONENT(TitleSceneController, "Scene");
     ADD_COMPONENT(TitleSlimeCrowd, "Scene");
+    ADD_COMPONENT(SettingsPresenter, "Settings");
+    ADD_COMPONENT(SettingsView, "Settings");
     ADD_COMPONENT(PlayerDataComponent, "Player");
     ADD_COMPONENT(AbilityProcesser, "Player");
     ADD_COMPONENT(BushGenerator, "Map");

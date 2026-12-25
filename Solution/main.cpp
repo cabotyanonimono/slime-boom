@@ -5,6 +5,7 @@
 #include "Windows.h"
 #include "Editor/editor.h"
 #include "SlimeBoom/default_scene_creator.h"
+#include "SlimeBoom/Settings/settings_model.h"
 #include "SlimeBoom/Utils/macros.h"
 
 int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
@@ -36,6 +37,7 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 #endif
     
     engine::Engine::on_default_scene_creation.AddListener([] {
+        SlimeBoom::SettingsModel::ApplySaved();
         SlimeBoom::DefaultSceneCreator::CreateDefaultScene();
     });
     engine::Application::Instance()->Run();
