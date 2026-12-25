@@ -56,7 +56,8 @@ void LevelUpCard::UpdateEffectText() const
     m_effect_text_->origin = font_data->MeasureString(m_effect_text_->string) * 0.5f;
     // UIButtonのRectはposがボタンの中心なので、offsetの(0.5, 0.5)が中心になるようにずらす
     const auto rect = button->GetRect();
-    m_effect_text_->position = rect.pos + rect.size * (m_effect_text_offset_ - Vector2(0.5f, 0.5f));
+    m_effect_text_->position = (rect.pos + rect.size * (m_effect_text_offset_ - Vector2(0.5f, 0.5f)))
+        / engine::TextRenderer::ScreenScale();
 }
 
 void LevelUpCard::SetCard(const std::shared_ptr<CardBase>& card)

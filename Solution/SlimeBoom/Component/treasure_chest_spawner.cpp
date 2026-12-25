@@ -10,6 +10,7 @@
 #include "../Utils/gpu_buffer.h"
 #include "../Utils/random.h"
 #include "Components/camera_component.h"
+#include "Components/text_renderer.h"
 #include "Physics/box_collider.h"
 #include "Physics/rigidbody_component.h"
 #include "Rendering/crs_bridge.h"
@@ -250,9 +251,12 @@ void TreasureChestSpawner::DrawWorldText(const Vector3& position, const std::str
 
     const Vector2 screen_pos = camera->WorldPosToScreenPos(position);
     const Vector2 origin = font->MeasureString(text) * 0.5f;
+    // 画面サイズを変えても、画面に対する文字の大きさが変わらないようにする
+    const Vector2 screen_scale = engine::TextRenderer::ScreenScale();
+    const float text_scale = scale * std::min(screen_scale.x, screen_scale.y);
     // 地面や空に重なっても読めるように、影を付ける
-    engine::CrsBridge::AddUiText(font, screen_pos + Vector2(2.0f, 2.0f), text, Color(0, 0, 0, color.w), origin, scale);
-    engine::CrsBridge::AddUiText(font, screen_pos, text, color, origin, scale);
+    engine::CrsBridge::AddUiText(font, screen_pos + Vector2(2.0f, 2.0f), text, Color(0, 0, 0, color.w), origin, text_scale);
+    engine::CrsBridge::AddUiText(font, screen_pos, text, color, origin, text_scale);
 }
 
 void TreasureChestSpawner::DrawPrompt(const Chest& chest) const
