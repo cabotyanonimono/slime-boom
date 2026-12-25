@@ -1,0 +1,22 @@
+{
+    "data": {},
+    "guid": "96aa9cbb-013e-4f12-891f-52de2b72ae76",
+    "type": ".fbx",
+    "objects": [
+        {
+            "guid": "ac6fbff9-bdd0-466f-9fe0-7113058347e8",
+            "name": "treasure_chest",
+            "type_hint": "class engine::Material"
+        },
+        {
+            "guid": "71208d5b-2d6d-4b54-b17c-3e22bcb9de26",
+            "name": "Lid",
+            "type_hint": "class engine::Mesh"
+        },
+        {
+            "guid": "a0ccde0b-086c-4f2b-853d-834f93686821",
+            "name": "Body",
+            "type_hint": "class engine::Mesh"
+        }
+    ]
+}

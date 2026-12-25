@@ -1,0 +1,9 @@
+{
+    "data": {
+        "shader_meta": "{\n\"value0\": {\n\"polymorphic_id\": 1073741824,\n\"ptr_wrapper\": {\n\"id\": 2147483649,\n\"data\": {\n\"cereal_class_version\": 1,\n\"value0\": {\n\"cereal_class_version\": 1,\n\"m_guid_\": \"752d92fb-fbf8-4372-81ed-45e2d8c29bec\",\n\"m_name_\": \"treasure_chest.hlsl\"\n},\n\"parameters\": [\n{\n\"cereal_class_version\": 2,\n\"index\": 0,\n\"name\": \"Params\",\n\"display_name\": \"Params\",\n\"is_unordered_access\": false,\n\"total_size\": 16,\n\"variables\": [\n{\n\"cereal_class_version\": 0,\n\"name\": \"is_lid\",\n\"data_type\": 0\n}\n],\n\"buffer_type\": 0\n},\n{\n\"index\": 1,\n\"name\": \"chest_instances\",\n\"display_name\": \"chest_instances\",\n\"is_unordered_access\": false,\n\"total_size\": 32,\n\"variables\": [],\n\"buffer_type\": 1\n},\n{\n\"index\": 3,\n\"name\": \"smp\",\n\"display_name\": \"smp\",\n\"is_unordered_access\": false,\n\"total_size\": 0,\n\"variables\": [],\n\"buffer_type\": 6\n},\n{\n\"index\": 0,\n\"name\": \"albedo_texture\",\n\"display_name\": \"albedo_texture\",\n\"is_unordered_access\": false,\n\"total_size\": 0,\n\"variables\": [],\n\"buffer_type\": 2\n}\n],\n\"m_shader_settings_\": {\n\"cereal_class_version\": 6,\n\"z_test\": 0,\n\"z_write\": 0,\n\"cull\": 0,\n\"blend_mode\": 0\n}\n}\n}\n}\n}",
+        "shader_meta_version": 5
+    },
+    "guid": "752d92fb-fbf8-4372-81ed-45e2d8c29bec",
+    "type": ".hlsl",
+    "objects": []
+}

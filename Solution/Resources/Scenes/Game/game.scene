@@ -35851,6 +35851,129 @@
                                                 "m_collider_height_": 6.0
                                             }
                                         }
+                                    },
+                                    {
+                                        "polymorphic_id": 2147483747,
+                                        "polymorphic_name": "SlimeBoom::TreasureChestSpawner",
+                                        "ptr_wrapper": {
+                                            "id": 2147484457,
+                                            "data": {
+                                                "cereal_class_version": 1,
+                                                "value0": {
+                                                    "value0": {
+                                                        "m_guid_": "fda21c28-75e6-4339-9940-b22eee50b65d",
+                                                        "m_name_": "TreasureChestSpawner"
+                                                    },
+                                                    "value1": {
+                                                        "locked_ptr": {
+                                                            "polymorphic_id": 1073741824,
+                                                            "ptr_wrapper": {
+                                                                "id": 801
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                "m_terrain_": {
+                                                    "value0": {
+                                                        "m_guid_": "a9d84818-16ff-47f8-8b2b-cd9b2903ab79",
+                                                        "m_type_": 2,
+                                                        "m_stored_reference_": {
+                                                            "polymorphic_id": 0
+                                                        }
+                                                    }
+                                                },
+                                                "m_map_size_": {
+                                                    "value0": {
+                                                        "m_guid_": "d79eadbe-ce06-424f-8756-062cf1ba0fe5",
+                                                        "m_type_": 2,
+                                                        "m_stored_reference_": {
+                                                            "polymorphic_id": 0
+                                                        }
+                                                    }
+                                                },
+                                                "m_tree_generator_": {
+                                                    "value0": {
+                                                        "m_guid_": "d7dac7ca-dbee-43cd-8734-d0a985ec70d8",
+                                                        "m_type_": 2,
+                                                        "m_stored_reference_": {
+                                                            "polymorphic_id": 0
+                                                        }
+                                                    }
+                                                },
+                                                "m_player_transform_": {
+                                                    "value0": {
+                                                        "m_guid_": "8db70d9d-f1a4-40c8-95bb-cd0f82a923b8",
+                                                        "m_type_": 2,
+                                                        "m_stored_reference_": {
+                                                            "polymorphic_id": 0
+                                                        }
+                                                    }
+                                                },
+                                                "m_player_data_": {
+                                                    "value0": {
+                                                        "m_guid_": "90982ef2-db18-495e-920b-b980e577c5a9",
+                                                        "m_type_": 2,
+                                                        "m_stored_reference_": {
+                                                            "polymorphic_id": 0
+                                                        }
+                                                    }
+                                                },
+                                                "m_exp_simulation_": {
+                                                    "value0": {
+                                                        "m_guid_": "cdadf5f3-72e7-4e9e-97a6-999ea2ecbe90",
+                                                        "m_type_": 2,
+                                                        "m_stored_reference_": {
+                                                            "polymorphic_id": 0
+                                                        }
+                                                    }
+                                                },
+                                                "m_body_mesh_": {
+                                                    "value0": {
+                                                        "m_guid_": "a0ccde0b-086c-4f2b-853d-834f93686821",
+                                                        "m_type_": 2,
+                                                        "m_stored_reference_": {
+                                                            "polymorphic_id": 0
+                                                        }
+                                                    }
+                                                },
+                                                "m_lid_mesh_": {
+                                                    "value0": {
+                                                        "m_guid_": "71208d5b-2d6d-4b54-b17c-3e22bcb9de26",
+                                                        "m_type_": 2,
+                                                        "m_stored_reference_": {
+                                                            "polymorphic_id": 0
+                                                        }
+                                                    }
+                                                },
+                                                "m_texture_": {
+                                                    "value0": {
+                                                        "m_guid_": "fdac8b2f-1b70-4b20-9d21-caf92bccb839",
+                                                        "m_type_": 2,
+                                                        "m_stored_reference_": {
+                                                            "polymorphic_id": 0
+                                                        }
+                                                    }
+                                                },
+                                                "m_font_": {
+                                                    "value0": {
+                                                        "m_guid_": "3b3f60f7-0b22-4730-ad0e-14b8515db0b9",
+                                                        "m_type_": 2,
+                                                        "m_stored_reference_": {
+                                                            "polymorphic_id": 0
+                                                        }
+                                                    }
+                                                },
+                                                "m_chest_count_": 160,
+                                                "m_min_spacing_": 50.0,
+                                                "m_edge_margin_": 30.0,
+                                                "m_clear_radius_": 25.0,
+                                                "m_scale_": 4.0,
+                                                "m_interact_range_": 7.0,
+                                                "m_heal_ratio_": 0.5,
+                                                "m_exp_count_": 30,
+                                                "m_collect_duration_": 3.0
+                                            }
+                                        }
                                     }
                                 ]
                             }
