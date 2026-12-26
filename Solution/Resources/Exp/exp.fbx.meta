@@ -10,7 +10,7 @@
         },
         {
             "guid": "1d7933ad-7924-4123-8681-78901b2f12f5",
-            "name": "Icosphere",
+            "name": "ExpCrystal",
             "type_hint": "class engine::Mesh"
         }
     ]
