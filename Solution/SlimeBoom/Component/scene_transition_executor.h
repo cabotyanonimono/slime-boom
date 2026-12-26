@@ -4,7 +4,7 @@
 
 namespace SlimeBoom
 {
-// Awake時にSceneTransitionControllerを実行し、自動でシーン遷移させるComponent。
+// Awake時に、選択されている難易度のゲームシーンへ自動で遷移させるComponent。リトライ用のシーンで使う。
 class SceneTransitionExecutor : public engine::Component
 {
     engine::AssetPtr<SceneTransitionController> m_scene_transition_controller_;

@@ -40,6 +40,7 @@ void TitleSceneController::CloseMenu() const
 void TitleSceneController::SelectStage(const kStage stage) const
 {
     StageSelection::SetStage(stage);
+    m_scene_transition_controller_->SetScenePath(StageSelection::GetScenePath());
     m_scene_transition_controller_->Execute();
 }
 

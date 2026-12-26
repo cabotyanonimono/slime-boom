@@ -26,7 +26,7 @@ void UIButtonLabel::OnUpdate()
     const Vector2 text_size = font_data->MeasureString(text_renderer->string);
     text_renderer->origin = text_size * 0.5f;
     const auto rect = ui_button->GetRect();
-    text_renderer->position = rect.pos + rect.size * m_offset_;
+    text_renderer->position = (rect.pos + rect.size * m_offset_) / engine::TextRenderer::ScreenScale();
 }
 }
 
