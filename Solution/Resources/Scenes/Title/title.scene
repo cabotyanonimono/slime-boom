@@ -8792,7 +8792,7 @@
                                                                                                                                             "total_size": 16,
                                                                                                                                             "variables": [
                                                                                                                                                 {
-                                                                                                                                                    "name": "output_texel_size",
+                                                                                                                                                    "name": "output_texture_size",
                                                                                                                                                     "data_type": 2
                                                                                                                                                 },
                                                                                                                                                 {
@@ -8806,7 +8806,7 @@
                                                                                                                                     },
                                                                                                                                     "m_data_type_offset_pairs_": [
                                                                                                                                         {
-                                                                                                                                            "key": "output_texel_size",
+                                                                                                                                            "key": "output_texture_size",
                                                                                                                                             "value": {
                                                                                                                                                 "first": 2,
                                                                                                                                                 "second": 0
@@ -8999,7 +8999,7 @@
                                                                                                                                             "total_size": 16,
                                                                                                                                             "variables": [
                                                                                                                                                 {
-                                                                                                                                                    "name": "output_texel_size",
+                                                                                                                                                    "name": "output_texture_size",
                                                                                                                                                     "data_type": 2
                                                                                                                                                 },
                                                                                                                                                 {
@@ -9013,7 +9013,7 @@
                                                                                                                                     },
                                                                                                                                     "m_data_type_offset_pairs_": [
                                                                                                                                         {
-                                                                                                                                            "key": "output_texel_size",
+                                                                                                                                            "key": "output_texture_size",
                                                                                                                                             "value": {
                                                                                                                                                 "first": 2,
                                                                                                                                                 "second": 0
@@ -9206,7 +9206,7 @@
                                                                                                                                             "total_size": 16,
                                                                                                                                             "variables": [
                                                                                                                                                 {
-                                                                                                                                                    "name": "output_texel_size",
+                                                                                                                                                    "name": "output_texture_size",
                                                                                                                                                     "data_type": 2
                                                                                                                                                 },
                                                                                                                                                 {
@@ -9220,7 +9220,7 @@
                                                                                                                                     },
                                                                                                                                     "m_data_type_offset_pairs_": [
                                                                                                                                         {
-                                                                                                                                            "key": "output_texel_size",
+                                                                                                                                            "key": "output_texture_size",
                                                                                                                                             "value": {
                                                                                                                                                 "first": 2,
                                                                                                                                                 "second": 0
@@ -9413,7 +9413,7 @@
                                                                                                                                             "total_size": 16,
                                                                                                                                             "variables": [
                                                                                                                                                 {
-                                                                                                                                                    "name": "output_texel_size",
+                                                                                                                                                    "name": "output_texture_size",
                                                                                                                                                     "data_type": 2
                                                                                                                                                 },
                                                                                                                                                 {
@@ -9427,7 +9427,7 @@
                                                                                                                                     },
                                                                                                                                     "m_data_type_offset_pairs_": [
                                                                                                                                         {
-                                                                                                                                            "key": "output_texel_size",
+                                                                                                                                            "key": "output_texture_size",
                                                                                                                                             "value": {
                                                                                                                                                 "first": 2,
                                                                                                                                                 "second": 0
@@ -9687,9 +9687,9 @@
                                                                                                                                         32,
                                                                                                                                         133,
                                                                                                                                         68,
-                                                                                                                                        205,
-                                                                                                                                        204,
-                                                                                                                                        140,
+                                                                                                                                        0,
+                                                                                                                                        0,
+                                                                                                                                        192,
                                                                                                                                         63
                                                                                                                                     ]
                                                                                                                                 }
@@ -19853,7 +19853,7 @@
                                                     },
                                                     {
                                                         "value0": {
-                                                            "m_guid_": "96f0e990-9e24-4311-99c2-c42842fc7fd8",
+                                                            "m_guid_": "2fa658c8-ab77-45c0-8afd-c2ddf8764e5e",
                                                             "m_type_": 2,
                                                             "m_stored_reference_": {
                                                                 "polymorphic_id": 0
@@ -19946,7 +19946,7 @@
                                                     "shared_materials": [
                                                         {
                                                             "value0": {
-                                                                "m_guid_": "96f0e990-9e24-4311-99c2-c42842fc7fd8",
+                                                                "m_guid_": "2fa658c8-ab77-45c0-8afd-c2ddf8764e5e",
                                                                 "m_type_": 2,
                                                                 "m_stored_reference_": {
                                                                     "polymorphic_id": 0
