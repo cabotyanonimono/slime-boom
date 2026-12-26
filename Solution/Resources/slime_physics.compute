@@ -18,6 +18,18 @@ cbuffer PhysicsData : register(b2)
     float slime_max_speed;
 }
 
+// プレイヤーとスライムの当たり判定の大きさ(m)。どちらも縦の円柱として扱う。
+// player_pos は足元ではなく、PlayerDataPresenter の Position Y Offset (2.5) だけ上の位置
+static const float kPlayerFootOffset = 2.5f;
+static const float kPlayerRadius = 1.0f;
+static const float kPlayerHeight = 4.0f;
+static const float kSlimeBodyRadius = 1.5f; // size_scale が1のときの見た目の半径
+static const float kSlimeBodyHeight = 2.0f; // 見た目は2.5。ジャンプで飛び越えやすいように少し低くしている
+// 当たる距離に対する、スライムが近づくのをやめる距離の割合。1より小さくして、止まったあとも当たり続けるようにする
+static const float kStopDistanceRatio = 0.8f;
+// 止まっている間も残す、プレイヤーへ向かう速さ。描画が速度の向きを正面にするので、0にしない
+static const float kStoppedSpeed = 0.1f;
+
 StructuredBuffer<PlayerAttackData> player_attacks : register(t0);
 
 RWStructuredBuffer<SlimeData> slimes : register(u0);
@@ -50,6 +62,13 @@ bool CheckCollisionToPlayerAttack(float3 to_slime, PlayerAttackData attack_data)
     return false;
 }
 
+// プレイヤーとスライムが高さ方向で重なっているかを返す。
+bool IsOverlappingPlayerHeight(float slime_y, float size_scale)
+{
+    float player_foot = player_pos.y - kPlayerFootOffset;
+    return slime_y <= player_foot + kPlayerHeight && slime_y + kSlimeBodyHeight * size_scale >= player_foot;
+}
+
 [numthreads(64, 1, 1)]
 void CSMain(uint3 globalID : SV_DispatchThreadID)
 {
@@ -64,78 +83,90 @@ void CSMain(uint3 globalID : SV_DispatchThreadID)
         float3 y_zero_slime_pos = float3(slimes[index].position.x, 0.0f, slimes[index].position.z);
         float3 to_player = y_zero_player_pos - y_zero_slime_pos;
 
-        float speed = slime_speed * GetSlimeTypeParams(slimes[index].slime_type).speed_scale;
-        slimes[index].velocity += normalize(to_player) * speed;
+        SlimeTypeParams type_params = GetSlimeTypeParams(slimes[index].slime_type);
+        float player_dist = length(to_player);
+        float3 player_dir = player_dist > 0.001f ? to_player / player_dist : float3(0.0f, 0.0f, 1.0f);
 
-        if (length(slimes[index].position - player_pos) <= slime_radius * 2.0f)
-        {
+        float hit_dist = kPlayerRadius + kSlimeBodyRadius * type_params.size_scale;
+        bool is_overlapping_height = IsOverlappingPlayerHeight(slimes[index].position.y, type_params.size_scale);
+
+        if (is_overlapping_height && player_dist <= hit_dist)
             result.InterlockedAdd(12, 1);
+
+        if (is_overlapping_height && player_dist <= hit_dist * kStopDistanceRatio)
+        {
+            //これ以上プレイヤーに近づかないようにする。離れる向きの速度(ノックバック)は残す
+            float approach_speed = dot(slimes[index].velocity, player_dir);
+            slimes[index].velocity -= player_dir * max(approach_speed - kStoppedSpeed, 0.0f);
+            slimes[index].velocity += player_dir * kStoppedSpeed * 0.05f;
         }
         else
         {
-            float3 pos_correction = float3(0, 0, 0);
-            float3 vel_impulse = float3(0, 0, 0);
-            float min_dist = slime_radius * 2.0f;
-
-            //slimeとのあたり判定
-            for (int i = 0; i < slime_count; ++i)
-            {
-                if (index == i) continue;
-
-                float3 to_me = slimes[index].position - slimes[i].position;
-                float dist = length(to_me);
-
-                if (dist >= min_dist || dist <= 0.001f)
-                    continue;
-
-                float penetration = min_dist - dist;
-
-                float3 push_dir = to_me / dist;
-
-                push_dir.y += 0.4f;
-                push_dir = normalize(push_dir);
-
-                pos_correction += push_dir * penetration * 0.3f;
-
-                float3 relative_vel = slimes[index].velocity - slimes[i].velocity;
-                float vel_along_normal = dot(relative_vel, push_dir);
-
-                if (vel_along_normal < 0.0f)
-                {
-                    float bounce = -(1.0f + slime_restitution) * vel_along_normal;
-                    vel_impulse += push_dir * bounce * 0.5f;
-                }
-            }
-
-            slimes[index].position += pos_correction;
-            slimes[index].velocity += vel_impulse;
-
-            slimes[index].velocity.xz *= 0.95f;
-
-            float3 y_zero_vel = float3(slimes[index].velocity.x, 0.0f, slimes[index].velocity.z);
-            float current_speed = length(y_zero_vel);
-            if (current_speed > slime_max_speed)
-            {
-                y_zero_vel = normalize(y_zero_vel) * slime_max_speed;
-                slimes[index].velocity = float3(y_zero_vel.x, slimes[index].velocity.y, y_zero_vel.z);
-            }
-
-            float3 next_pos = slimes[index].position + slimes[index].velocity * deltatime;
-
-            //壁とのあたり判定
-            next_pos = max(next_pos, wall_min);
-            next_pos = min(next_pos, wall_max);
-
-            //床との当たり判定
-            float floor_pos = GetTerrainHeight(next_pos.x, next_pos.z);
-            if (next_pos.y <= floor_pos)
-            {
-                next_pos.y = floor_pos;
-                //床に着いたら下向きの速度を消す(残すと重力で際限なく増える)
-                slimes[index].velocity.y = max(slimes[index].velocity.y, 0.0f);
-            }
-
-            slimes[index].position = next_pos;
+            slimes[index].velocity += player_dir * slime_speed * type_params.speed_scale;
         }
+
+        float3 pos_correction = float3(0, 0, 0);
+        float3 vel_impulse = float3(0, 0, 0);
+        float min_dist = slime_radius * 2.0f;
+
+        //slimeとのあたり判定
+        for (int i = 0; i < slime_count; ++i)
+        {
+            if (index == i) continue;
+
+            float3 to_me = slimes[index].position - slimes[i].position;
+            float dist = length(to_me);
+
+            if (dist >= min_dist || dist <= 0.001f)
+                continue;
+
+            float penetration = min_dist - dist;
+
+            float3 push_dir = to_me / dist;
+
+            push_dir.y += 0.4f;
+            push_dir = normalize(push_dir);
+
+            pos_correction += push_dir * penetration * 0.3f;
+
+            float3 relative_vel = slimes[index].velocity - slimes[i].velocity;
+            float vel_along_normal = dot(relative_vel, push_dir);
+
+            if (vel_along_normal < 0.0f)
+            {
+                float bounce = -(1.0f + slime_restitution) * vel_along_normal;
+                vel_impulse += push_dir * bounce * 0.5f;
+            }
+        }
+
+        slimes[index].position += pos_correction;
+        slimes[index].velocity += vel_impulse;
+
+        slimes[index].velocity.xz *= 0.95f;
+
+        float3 y_zero_vel = float3(slimes[index].velocity.x, 0.0f, slimes[index].velocity.z);
+        float current_speed = length(y_zero_vel);
+        if (current_speed > slime_max_speed)
+        {
+            y_zero_vel = normalize(y_zero_vel) * slime_max_speed;
+            slimes[index].velocity = float3(y_zero_vel.x, slimes[index].velocity.y, y_zero_vel.z);
+        }
+
+        float3 next_pos = slimes[index].position + slimes[index].velocity * deltatime;
+
+        //壁とのあたり判定
+        next_pos = max(next_pos, wall_min);
+        next_pos = min(next_pos, wall_max);
+
+        //床との当たり判定
+        float floor_pos = GetTerrainHeight(next_pos.x, next_pos.z);
+        if (next_pos.y <= floor_pos)
+        {
+            next_pos.y = floor_pos;
+            //床に着いたら下向きの速度を消す(残すと重力で際限なく増える)
+            slimes[index].velocity.y = max(slimes[index].velocity.y, 0.0f);
+        }
+
+        slimes[index].position = next_pos;
     }
 }
