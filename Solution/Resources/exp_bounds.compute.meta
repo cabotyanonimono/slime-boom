@@ -1,0 +1,8 @@
+{
+    "data": {
+        "compute_shader_meta": "{\n\"value0\": {\n\"polymorphic_id\": 1073741824,\n\"ptr_wrapper\": {\n\"id\": 2147483649,\n\"data\": {\n\"cereal_class_version\": 1,\n\"value0\": {\n\"cereal_class_version\": 1,\n\"m_guid_\": \"baff6801-a256-4763-9f5d-3093ec8b945f\",\n\"m_name_\": \"exp_bounds.compute\"\n}\n}\n}\n}\n}"
+    },
+    "guid": "baff6801-a256-4763-9f5d-3093ec8b945f",
+    "type": ".compute",
+    "objects": []
+}

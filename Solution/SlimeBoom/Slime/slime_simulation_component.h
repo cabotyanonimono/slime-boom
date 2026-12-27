@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include "slime_take_damage_event_component.h"
 #include "slime_types.h"
+#include "../Utils/instance_bounds.h"
 #include "Components/component.h"
 #include "Components/compute_shader_component.h"
 #include "Components/mesh_renderer.h"
@@ -40,6 +41,8 @@ class SlimeSimulationComponent : public engine::Component
     std::vector<SlimeTypeDefinition> m_slime_types_ = SlimeTypes::CreateDefaultDefinitions();
     CRS::Buffer m_slime_type_params_buffer_;
     CRS::Buffer m_slime_spawn_rates_buffer_;
+    // 画面や影に映るスライムだけを描くための球
+    std::unique_ptr<InstanceBounds> m_slime_bounds_;
     std::array<float, SlimeTypes::kMaxCount> m_spawn_rates_{};
 
     /// Slime Rendererが設定されていれば、描画するインスタンスの数を今のスライムの数に合わせる。
@@ -55,6 +58,7 @@ public:
     void OnStart() override;
     void OnInspectorGui() override;
     void OnUpdate() override;
+    void OnDestroy() override;
 
     static int GetMaxSlimeCount();
     /// 現在のスライムの数を返す。

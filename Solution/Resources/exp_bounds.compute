@@ -1,0 +1,24 @@
+#include "instance_bounds.hlsli"
+#include "exp.hlsli"
+
+// 経験値の結晶を包む球を計算する。頂点の動かし方は exp.hlsl の ExpToWorld と合わせること。
+
+StructuredBuffer<Exp> exps : register(t0);
+
+[numthreads(64, 1, 1)]
+void CSMain(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= bounds_count)
+        return;
+
+    Exp exp_data = exps[id.x];
+    if (exp_data.is_active == false)
+    {
+        instance_bounds[id.x] = float4(0.0f, 0.0f, 0.0f, -1.0f);
+        return;
+    }
+
+    float3 local_center = exp_data.pos + float3(0.0f, HOVER_HEIGHT, 0.0f);
+    float3 center = mul(renderer_world, float4(local_center, 1.0f)).xyz;
+    instance_bounds[id.x] = float4(center, (mesh_radius + BOB_HEIGHT) * renderer_scale);
+}

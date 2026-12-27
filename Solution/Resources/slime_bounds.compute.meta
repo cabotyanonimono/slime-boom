@@ -1,0 +1,8 @@
+{
+    "data": {
+        "compute_shader_meta": "{\n\"value0\": {\n\"polymorphic_id\": 1073741824,\n\"ptr_wrapper\": {\n\"id\": 2147483649,\n\"data\": {\n\"cereal_class_version\": 1,\n\"value0\": {\n\"cereal_class_version\": 1,\n\"m_guid_\": \"0f77f59e-7b20-4e95-8ac6-e52e4efa8bd0\",\n\"m_name_\": \"slime_bounds.compute\"\n}\n}\n}\n}\n}"
+    },
+    "guid": "0f77f59e-7b20-4e95-8ac6-e52e4efa8bd0",
+    "type": ".compute",
+    "objects": []
+}

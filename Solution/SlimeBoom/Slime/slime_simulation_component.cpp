@@ -140,6 +140,12 @@ void SlimeSimulationComponent::OnStart()
     UploadSlimeTypes();
     UploadSpawnRates();
     SyncRendererInstanceCount();
+    m_slime_bounds_ = std::make_unique<InstanceBounds>(m_slime_renderer_, "slime_bounds.compute", kMaxSlimesCount);
+}
+
+void SlimeSimulationComponent::OnDestroy()
+{
+    m_slime_bounds_.reset();
 }
 
 void SlimeSimulationComponent::OnInspectorGui()

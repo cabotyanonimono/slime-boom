@@ -58,6 +58,7 @@ struct VSOutput
 
 // スライムの頂点をワールド座標に変換する（VSMainとVSShadowで共通）
 // rot: 進行方向への回転（法線の変換に使う）
+// 大きさや揺れ幅を変えたら、カリング用の球(slime_bounds.compute)からはみ出さないか確かめること
 // 動かし方を変えたら slime_motion_vectors.hlsl の SlimeLocalToWorld も同じように変えること
 float4 SlimeToWorld(float3 pos, uint instance_id, out float3x3 rot)
 {
@@ -67,8 +68,8 @@ float4 SlimeToWorld(float3 pos, uint instance_id, out float3x3 rot)
     local_pos *= GetSlimeTypeParams(slime.slime_type).size_scale;
 
     // ぷるぷる揺らす。instance_idで揺れのタイミングをずらす
-    local_pos.z += sin(time.x * 5.0f + local_pos.y * 0.03f + instance_id) * 5.15f;
-    local_pos.y += sin(time.x * 5.0f + local_pos.z * 0.03f + instance_id) * 5.15f;
+    local_pos.z += sin(time.x * 5.0f + local_pos.y * 0.03f + instance_id) * SLIME_SWAY_AMPLITUDE;
+    local_pos.y += sin(time.x * 5.0f + local_pos.z * 0.03f + instance_id) * SLIME_SWAY_AMPLITUDE;
 
     // 進行方向を向かせる
     rot = LookRotation(normalize(float3(slime.velocity.x, 0.0f, slime.velocity.z)), float3(0, 1, 0));
@@ -82,6 +83,7 @@ float4 SlimeToWorld(float3 pos, uint instance_id, out float3x3 rot)
 VSOutput VSMain(VSInput input, uint instance_id : SV_InstanceID)
 {
     VSOutput output = (VSOutput)0;
+    instance_id = ResolveInstanceId(instance_id);
 
     float3x3 rot;
     float4 world_pos = SlimeToWorld(input.pos, instance_id, rot);
@@ -131,6 +133,8 @@ float4 PSMain(VSOutput input) : SV_Target
 // 影用。VSMainと同じ位置に変形して深度だけを書く（view_projectionはライトの行列）
 float4 VSShadow(VSInput input, uint instance_id : SV_InstanceID) : SV_POSITION
 {
+    instance_id = ResolveInstanceId(instance_id);
+
     float3x3 rot;
     float4 world_pos = SlimeToWorld(input.pos, instance_id, rot);
     return mul(view_projection, world_pos);

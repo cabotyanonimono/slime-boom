@@ -8,9 +8,7 @@ StructuredBuffer<Exp> exps : register(t1);
 // 非アクティブな経験値を飛ばす、画面外の位置
 static const float4 OFFSCREEN_POSITION = float4(-100000000.0f, 0.0f, 0.0f, 0.0f);
 
-// 結晶を地面から浮かせる高さと、上下にゆれる幅
-static const float HOVER_HEIGHT = 1.6f;
-static const float BOB_HEIGHT = 0.25f;
+// 上下にゆれる速さと、回る速さ（高さとゆれる幅は exp.hlsli）
 static const float BOB_SPEED = 2.5f;
 static const float SPIN_SPEED = 1.8f;
 
@@ -34,6 +32,7 @@ float3 SpinY(float3 v, uint instance_id)
 }
 
 // 経験値の頂点をワールド座標に変換する（VSMainとVSShadowで共通）
+// 動かし方を変えたら、カリング用の球(exp_bounds.compute)からはみ出さないか確かめること
 float4 ExpToWorld(float3 pos, uint instance_id)
 {
     float3 world_pos = SpinY(pos, instance_id) + exps[instance_id].pos;
@@ -43,6 +42,8 @@ float4 ExpToWorld(float3 pos, uint instance_id)
 
 MeshVSOutput VSMain(VSInput input, uint instance_id : SV_InstanceID)
 {
+    instance_id = ResolveInstanceId(instance_id);
+
     if (exps[instance_id].is_active == false)
     {
         MeshVSOutput output = (MeshVSOutput)0;
@@ -73,6 +74,8 @@ float4 PSMain(MeshVSOutput input) : SV_Target
 // 影用。VSMainと同じ位置に置いて深度だけを書く（view_projectionはライトの行列）
 float4 VSShadow(VSInput input, uint instance_id : SV_InstanceID) : SV_POSITION
 {
+    instance_id = ResolveInstanceId(instance_id);
+
     // 非アクティブな経験値は影も落とさない
     if (exps[instance_id].is_active == false)
         return OFFSCREEN_POSITION;
