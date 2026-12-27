@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "../compute_result.h"
+#include "../Utils/instance_bounds.h"
 #include "Components/component.h"
 #include <CaboRenderingSystem/RHI/gpu_resources.h>
 
@@ -14,6 +15,8 @@ class ExpSimulationComponent : public engine::Component
     engine::AssetPtr<engine::ComputeShaderComponent> m_exp_update_;
     CRS::Buffer m_exp_buffer_;
     CRS::Buffer m_exp_count_buffer_;
+    // 画面や影に映る経験値だけを描くための球
+    std::unique_ptr<InstanceBounds> m_exp_bounds_;
     float m_acquisition_range_ = 10.0f;
 
     // CollectAllの、回収を始めるまでの時間と回収する残り時間(秒)
@@ -35,6 +38,7 @@ public:
     /// 経験値用のGPUバッファを作成し、シェーダーから参照できるグローバルバッファとして登録する。
     void OnStart() override;
     void OnInspectorGui() override;
+    void OnDestroy() override;
     /// ComputeResultの経験値獲得数から、前フレームからの増加数を計算する。
     void OnUpdate() override;
 

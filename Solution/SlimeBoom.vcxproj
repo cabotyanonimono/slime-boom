@@ -178,6 +178,7 @@
     <ClCompile Include="SlimeBoom\Component\tree_generator.cpp" />
     <ClCompile Include="SlimeBoom\Component\treasure_chest_spawner.cpp" />
     <ClCompile Include="SlimeBoom\Utils\gpu_buffer.cpp" />
+    <ClCompile Include="SlimeBoom\Utils\instance_bounds.cpp" />
     <ClCompile Include="SlimeBoom\Utils\particle_quad_renderer.cpp" />
     <ClCompile Include="External\GenericEngine\Engine\Asset\Importer\depth_texture_importer.cpp" />
     <ClCompile Include="External\GenericEngine\Engine\effekseer_util.cpp" />
@@ -529,6 +530,7 @@
     <ClInclude Include="SlimeBoom\Component\tree_generator.h" />
     <ClInclude Include="SlimeBoom\Component\treasure_chest_spawner.h" />
     <ClInclude Include="SlimeBoom\Utils\gpu_buffer.h" />
+    <ClInclude Include="SlimeBoom\Utils\instance_bounds.h" />
     <ClInclude Include="SlimeBoom\Utils\macros.h" />
     <ClInclude Include="SlimeBoom\Utils\particle_quad_renderer.h" />
     <ClInclude Include="External\GenericEngine\Engine\Asset\Importer\depth_texture_importer.h" />

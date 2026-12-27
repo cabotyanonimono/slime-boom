@@ -13,6 +13,9 @@ struct SlimeData
     int slime_type;
 };
 
+// 描画のときに、頂点をぷるぷる揺らす幅（モデルの座標。YとZに別々に揺らす）
+static const float SLIME_SWAY_AMPLITUDE = 5.15f;
+
 // スライム1種類分のパラメータ。C++側の SlimeTypeParams(slime_types.h)と同じ並び・大きさにすること。
 // 種類ごとの違いは、種類の番号で分岐せずにこの値で表す。
 struct SlimeTypeParams

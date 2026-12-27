@@ -1,0 +1,21 @@
+#define SLIME_TYPE_PARAMS_REGISTER t1
+#include "instance_bounds.hlsli"
+#include "slime.hlsli"
+
+// スライムを包む球を計算する。頂点の動かし方は slime.hlsl の SlimeToWorld と合わせること。
+// 向きと揺れは原点を中心に変わるので、原点から一番遠い頂点までを半径にすれば、どの向きでも収まる。
+
+StructuredBuffer<SlimeData> slimes : register(t0);
+
+[numthreads(64, 1, 1)]
+void CSMain(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= bounds_count)
+        return;
+
+    SlimeData slime = slimes[id.x];
+    // 揺れはYとZに同時にかかるので、斜めの長さ(√2倍)を足す
+    float local_radius = mesh_radius * GetSlimeTypeParams(slime.slime_type).size_scale + SLIME_SWAY_AMPLITUDE * sqrt(2.0f);
+    float3 center = mul(renderer_world, float4(0.0f, 0.0f, 0.0f, 1.0f)).xyz + slime.position;
+    instance_bounds[id.x] = float4(center, local_radius * renderer_scale);
+}

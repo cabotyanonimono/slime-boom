@@ -24,6 +24,17 @@ void SlimeBoom::ExpSimulationComponent::OnStart()
     engine::Material::SetGlobalBuffer("exp_count", m_exp_count_buffer_.GetHandle());
     engine::Material::SetGlobalFloat("acquisition_range", m_acquisition_range_);
     engine::Material::SetGlobalInt("exp_spawn_count", 0);
+
+    // 経験値を描くMeshRendererは、子のGameObjectにある
+    const auto renderer = GameObject()->GetComponentInChildren<engine::MeshRenderer>();
+    m_exp_bounds_ = std::make_unique<InstanceBounds>(engine::AssetPtr<engine::MeshRenderer>::FromManaged(renderer),
+                                                     "exp_bounds.compute",
+                                                     renderer != nullptr ? renderer->GetInstanceCount() : 0);
+}
+
+void SlimeBoom::ExpSimulationComponent::OnDestroy()
+{
+    m_exp_bounds_.reset();
 }
 
 void SlimeBoom::ExpSimulationComponent::UpdateGlobals()
