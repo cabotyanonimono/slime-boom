@@ -29,7 +29,7 @@ void SlimeBoom::ExpSimulationComponent::OnStart()
     const auto renderer = GameObject()->GetComponentInChildren<engine::MeshRenderer>();
     m_exp_bounds_ = std::make_unique<InstanceBounds>(engine::AssetPtr<engine::MeshRenderer>::FromManaged(renderer),
                                                      "exp_bounds.compute",
-                                                     renderer != nullptr ? renderer->GetInstanceCount() : 0);
+                                                     static_cast<uint32_t>(kMaxExpBufferSize));
 }
 
 void SlimeBoom::ExpSimulationComponent::OnDestroy()
